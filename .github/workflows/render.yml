@@ -2,8 +2,8 @@ name: Render Million Reel (اللافتة)
 
 # Renders the StorePOS million reel «اللافتة» (HyperFrames composition in
 # ./reelmillion) on GitHub's runners — the local VM blocks this render with
-# EPERM writes. Produces ONE artifact: million-reel-final
-# (reel-million-sign-final.mp4 + reel-million-sign-cover.jpg).
+# EPERM writes. Delivery: Release "render-output" (primary) + artifact
+# million-reel-final (secondary) — reel-million-sign-final.mp4 + cover jpg.
 
 on:
   workflow_dispatch:
@@ -11,7 +11,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   render:
@@ -180,8 +180,42 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           cat "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload artifact — million-reel-final
+      - name: Deliver — upload final + cover to Release "render-output" (primary)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Primary delivery channel: a fixed Release whose two assets are
+          # replaced (--clobber) on every successful run. Run #2 proved the
+          # artifact service can fail transiently (HTML error page instead of
+          # JSON) AFTER a fully successful render — the deliverable must not
+          # depend on that service alone.
+          if ! gh release view render-output >/dev/null 2>&1; then
+            gh release create render-output \
+              --title "Million reel — render output" \
+              --notes "Automated delivery of the million-reel render (final mp4 + cover). Assets are replaced on each successful run."
+          fi
+          ok=0
+          for i in 1 2 3; do
+            if gh release upload render-output \
+                 reel-million-sign-final.mp4 reel-million-sign-cover.jpg \
+                 --clobber; then
+              ok=1
+              break
+            fi
+            echo "release upload attempt $i failed — retrying in 20s"
+            sleep 20
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::error::Release upload failed after 3 attempts"
+            exit 1
+          fi
+          gh release view render-output
+
+      - name: Upload artifact — million-reel-final (secondary, best-effort)
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: million-reel-final
           path: |
