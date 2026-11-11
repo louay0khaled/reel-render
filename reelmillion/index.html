@@ -2,253 +2,165 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>Million-Sign HF v2 — اللافتة (الدين ممنوع)</title>
+<title>Million-Sign HF v3 — اللافتة (بأسلوب ريل 12)</title>
 <style>
 @font-face{font-family:"Thmanyah Serif Display";src:url("../assets/fonts/thmanyahserifdisplay-Light.otf") format("opentype");font-weight:300;}
 @font-face{font-family:"Thmanyah Serif Display";src:url("../assets/fonts/thmanyahserifdisplay-Regular.otf") format("opentype");font-weight:400;}
 @font-face{font-family:"Thmanyah Serif Display";src:url("../assets/fonts/thmanyahserifdisplay-Medium.otf") format("opentype");font-weight:500;}
 @font-face{font-family:"Thmanyah Serif Display";src:url("../assets/fonts/thmanyahserifdisplay-Black.otf") format("opentype");font-weight:900;}
 *{letter-spacing:0;box-sizing:border-box;}
-html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#120A04;font-family:"Thmanyah Serif Display",serif;}
-.stage{position:absolute;width:1080px;height:1920px;}
-/* ---------- environment: close-cropped dark walnut wall, warm directional light ---------- */
-.wall{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,14,3,0.52),rgba(13,6,1,0.74) 70%,rgba(8,3,0,0.82)),url(../assets/tex-darkwood.jpg) center/cover;}
-.lightpool{position:absolute;width:1240px;height:1500px;top:150px;left:50%;margin-left:-620px;background:radial-gradient(closest-side,rgba(255,196,110,0.30),rgba(217,144,63,0.10) 55%,transparent 72%);animation:poolBreath 6s ease-in-out infinite alternate;}
-@keyframes poolBreath{from{opacity:0.75}to{opacity:1}}
-.glowA{position:absolute;width:980px;height:600px;top:-160px;left:38%;background:radial-gradient(closest-side,rgba(217,144,63,0.20),transparent 62%);animation:glowDrift 19.9s linear both;}
-.glowB{position:absolute;width:800px;height:540px;bottom:-180px;left:-14%;background:radial-gradient(closest-side,rgba(163,77,30,0.12),transparent 60%);animation:glowMove 19.9s ease-in-out both;}
-@keyframes glowDrift{0%{transform:translate(70px,0)}50%{transform:translate(-60px,52px)}100%{transform:translate(70px,0)}}
-@keyframes glowMove{0%{transform:translate(0,0) scale(1)}50%{transform:translate(46px,-30px) scale(1.07)}100%{transform:translate(0,0) scale(1)}}
-.vignette{position:absolute;inset:0;background:radial-gradient(115% 88% at 50% 44%,transparent 52%,rgba(26,12,1,0.48) 100%);z-index:30;pointer-events:none;}
-.grain{position:absolute;inset:0;background:url(../assets/tex-grain.png) repeat;opacity:0.09;mix-blend-mode:multiply;pointer-events:none;z-index:35;}
+html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#f7f1e3;font-family:"Thmanyah Serif Display",serif;}
+.stage{position:absolute;width:1080px;height:1920px;background:linear-gradient(180deg,#faf5e9 0%,#f6efe0 55%,#f2e8d5 100%);}
+
+/* ---------- reel-12 stage life: warm glows that breathe for the full 19.9s ---------- */
+.glowTR{position:absolute;width:860px;height:820px;top:-260px;right:-140px;background:radial-gradient(closest-side,rgba(233,196,148,0.55),rgba(233,196,148,0.12) 55%,transparent 72%);animation:glowBreath 7s ease-in-out infinite alternate;z-index:1;}
+.glowBL{position:absolute;width:760px;height:640px;bottom:-240px;left:-180px;background:radial-gradient(closest-side,rgba(230,190,140,0.30),transparent 68%);animation:glowDrift 11s ease-in-out infinite alternate;z-index:1;}
+@keyframes glowBreath{from{opacity:0.62;transform:scale(1)}to{opacity:1;transform:scale(1.06)}}
+@keyframes glowDrift{from{opacity:0.55;transform:translate(0,0)}to{opacity:0.9;transform:translate(42px,-26px)}}
+
+/* ---------- brand chip: pinned top-right in EVERY scene (reel-12 furniture) ---------- */
+.chip{position:absolute;top:84px;right:48px;width:160px;height:160px;background:#ffffff;border-radius:38px;box-shadow:0 12px 32px rgba(96,58,14,0.20),0 3px 8px rgba(96,58,14,0.10);display:flex;align-items:center;justify-content:center;z-index:40;}
+.chip img{width:118px;height:118px;display:block;}
+
+/* ---------- scene windows — tuned to MEASURED VO words (gates-v3-words.json):
+   hook phrase 0.00-1.96 / subline 1.96-4.00 / pain headline 4.00-6.86
+   paper 6.86-8.02 / forgotten-name 8.02-9.16 / debt-memory 9.16-10.66
+   brand 10.66-12.18 / writes-itself 12.18-13.86 / reminds-itself 13.86-15.20
+   closing VO 15.20-19.38, tail to 19.90.
+   S1 0-4.40 / S2 4.05-10.95 / S3 10.60-15.55 / S4 15.15-19.90 (crossfades on speech boundaries) */
 .scene{position:absolute;inset:0;opacity:0;z-index:10;}
-/* WINDOWS — tuned to MEASURED VO (master-words.json):
-   hook 0-1.96 / sign-in-every-shop 1.96-4.00 / pivot 4.00-6.88 / pain 6.88-10.66
-   brand 10.66-12.18 / writes-itself 12.18-13.86 / reminds 13.86-15.30 / CTA 15.30-19.62
-   S1 sign 0-4.62 / S2 notebook 4.30-11.22 / S3 solution 10.90-15.97 / S4 CTA+loop 15.65-19.90
-   NO blur anywhere; scene swaps are camera glides (translate+fade). */
-@keyframes winS1{0%{opacity:1;transform:translateY(0)}93%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-46px)}}
-@keyframes winS2{0%{opacity:0;transform:translateY(46px)}5.2%{opacity:1;transform:translateY(0)}95.4%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-30px)}}
-@keyframes winS3{0%{opacity:0;transform:translateY(30px)}6.3%{opacity:1;transform:translateY(0)}93.7%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-20px)}}
-@keyframes winS4{0%{opacity:0;transform:translateY(20px)}7.5%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}
-#s1{animation:winS1 4.62s linear 0s both;}
-#s2{animation:winS2 6.92s linear 4.30s both;}
-#s3{animation:winS3 5.07s linear 10.90s both;}
-#s4{animation:winS4 4.25s linear 15.65s both;}
-/* continuous camera moves — no static hold anywhere */
-@keyframes pushA{from{transform:scale(1)}to{transform:scale(1.055)}}
-@keyframes pushB{from{transform:scale(1)}to{transform:scale(1.045)}}
-@keyframes pushC{from{transform:scale(1)}to{transform:scale(1.045)}}
-@keyframes pullD{0%{transform:scale(1.045)}85%{transform:scale(1)}100%{transform:scale(1)}}
-.camA{animation:pushA 4.62s cubic-bezier(0.3,0.6,0.3,1) 0s both;}
-.camB{animation:pushB 6.92s cubic-bezier(0.3,0.6,0.3,1) 4.30s both;transform-origin:50% 42%;}
-.camC{animation:pushC 5.07s cubic-bezier(0.3,0.6,0.3,1) 10.90s both;}
-.camD{animation:pullD 4.25s cubic-bezier(0.3,0.6,0.3,1) 15.65s both;}
-/* ---------- shared atoms ---------- */
-@keyframes fadeUp{0%{opacity:0;transform:translateY(28px)}100%{opacity:1;transform:translateY(0)}}
-@keyframes punchIn{0%{opacity:0;transform:scale(0.55)}60%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
-@keyframes pulseLoop{0%{transform:scale(1)}50%{transform:scale(1.025)}100%{transform:scale(1)}}
-@keyframes cardUp{0%{opacity:0;transform:translateY(44px) scale(0.98)}100%{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes rowIn{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-@keyframes fadeTo{from{opacity:0}to{opacity:1}}
-@keyframes nameFade{from{opacity:1}to{opacity:0.13}}
-.ltrnum{display:inline-block;direction:ltr;unicode-bidi:isolate;font-weight:900;line-height:1.3;}
-.line1{font-weight:900;line-height:1.45;color:#F3E3C2;text-shadow:0 4px 22px rgba(0,0,0,0.55);opacity:0;animation:fadeUp 0.6s cubic-bezier(0.33,0.9,0.3,1) both;}
-.punch{display:inline-block;font-weight:900;line-height:1.3;color:#E88A3C;text-shadow:0 10px 34px rgba(0,0,0,0.5);opacity:0;animation:punchIn 0.55s ease-out both;}
-.punch .pls{display:inline-block;animation:pulseLoop 1s ease-in-out infinite;}
-/* ---------- THE PLAQUE — full-frame aged sign (identical geometry in S1/S3/S4) ---------- */
-.plaqueWrap{position:relative;width:940px;margin:75px auto 0;}
-.plaque{position:relative;height:1770px;overflow:hidden;border:4px solid #6E4E14;border-radius:30px;box-shadow:0 60px 110px -26px rgba(0,0,0,0.85),0 28px 48px -18px rgba(0,0,0,0.6),inset 0 2px 0 rgba(255,240,200,0.35),inset 0 -46px 76px rgba(12,5,0,0.55),inset 0 34px 54px rgba(0,0,0,0.30),inset 0 0 0 10px rgba(43,26,3,0.55),inset 0 0 0 13px rgba(232,198,124,0.28);}
-.plaqueBg{position:absolute;inset:0;background:linear-gradient(168deg,rgba(64,36,9,0.42),rgba(24,12,1,0.34) 46%,rgba(7,3,0,0.58)),radial-gradient(115% 55% at 50% 0%,rgba(255,216,144,0.22),transparent 55%),url(../assets/tex-agedbrass.jpg) center/cover;filter:brightness(0.84) contrast(1.13) saturate(0.92);}
-.plaqueIn{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;padding:96px 60px 84px;text-align:center;}
-.screw{position:absolute;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E8CC82,#96712A 55%,#4A3508);box-shadow:inset 0 -3px 6px rgba(0,0,0,0.6),inset 0 2px 3px rgba(255,246,210,0.6),0 3px 7px rgba(20,9,0,0.55);z-index:4;}
-.screw::after{content:"";position:absolute;left:5px;right:5px;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:rgba(38,23,2,0.8);transform:rotate(38deg);}
-.engrave{color:#221503;text-shadow:0 2px 1px rgba(255,238,196,0.34),0 -3px 7px rgba(0,0,0,0.78);}
-.signMain{font-weight:900;font-size:216px;line-height:1.22;}
-.stamp{display:inline-block;transform:rotate(-5deg);border:7px solid rgba(158,42,28,0.92);border-radius:14px;padding:14px 44px 20px;color:#9E2A1C;font-weight:900;font-size:96px;line-height:1.3;background:rgba(158,42,28,0.07);box-shadow:inset 0 0 26px rgba(158,42,28,0.20);}
-@keyframes stampSlam{0%{opacity:0;transform:rotate(-5deg) scale(2.1)}55%{opacity:1;transform:rotate(-5deg) scale(0.94)}75%{transform:rotate(-5deg) scale(1.03)}100%{opacity:1;transform:rotate(-5deg) scale(1)}}
-@keyframes plaqueShake{0%{transform:translate(0,0)}30%{transform:translate(2px,-2px)}55%{transform:translate(-2px,1px)}80%{transform:translate(1px,1px)}100%{transform:translate(0,0)}}
-.signDiv{width:82%;height:3px;margin:48px 0 6px;background:linear-gradient(90deg,transparent,rgba(34,21,3,0.7) 20%,rgba(34,21,3,0.7) 80%,transparent);box-shadow:0 1px 0 rgba(255,242,205,0.30);}
-.cond{font-weight:700;font-size:74px;line-height:1.5;margin-top:16px;}
-.laugh{font-weight:700;font-size:60px;line-height:1.55;margin-top:34px;}
-.tailzone{width:100%;height:240px;margin-top:30px;}
-.newline{border-top:3px solid rgba(34,21,3,0.6);padding-top:24px;font-weight:900;font-size:60px;line-height:1.5;color:#F4D488;text-shadow:0 -2px 3px rgba(0,0,0,0.72),0 2px 1px rgba(255,246,214,0.42),0 0 30px rgba(240,195,105,0.30);}
-@keyframes engraveNew{0%{opacity:0;transform:translateY(8px);text-shadow:0 -1px 2px rgba(0,0,0,0.4),0 0 6px rgba(240,195,105,0.05)}100%{opacity:1;transform:translateY(0);text-shadow:0 -2px 3px rgba(0,0,0,0.65),0 2px 1px rgba(255,246,214,0.45),0 0 34px rgba(240,195,105,0.45)}}
-@keyframes newGlowPulse{0%{text-shadow:0 -2px 3px rgba(0,0,0,0.72),0 2px 1px rgba(255,246,214,0.42),0 0 30px rgba(240,195,105,0.30)}50%{text-shadow:0 -2px 3px rgba(0,0,0,0.72),0 2px 1px rgba(255,246,214,0.55),0 0 56px rgba(240,195,105,0.75)}100%{text-shadow:0 -2px 3px rgba(0,0,0,0.72),0 2px 1px rgba(255,246,214,0.42),0 0 30px rgba(240,195,105,0.30)}}
-.plaqueSweep{position:absolute;top:-10%;bottom:-10%;left:0;width:340px;background:linear-gradient(90deg,transparent,rgba(255,240,200,0.27),transparent);transform:translateX(1180px) skewX(-16deg);opacity:0;pointer-events:none;z-index:6;}
-@keyframes sweepX{0%{opacity:0;transform:translateX(1180px) skewX(-16deg)}18%{opacity:1}82%{opacity:1}100%{opacity:0;transform:translateX(-460px) skewX(-16deg)}}
-/* ---------- notebook scene ---------- */
-.brandBadge{position:absolute;top:64px;inset-inline-end:56px;width:118px;height:118px;border-radius:30px;background:linear-gradient(165deg,rgba(255,255,255,0.95),rgba(250,238,210,0.88));border:2px solid rgba(154,107,36,0.65);box-shadow:0 16px 34px -14px rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:5;}
-.brandBadge img{width:96px;height:96px;}
-.nbCard{position:relative;width:952px;margin:80px auto 0;background:linear-gradient(172deg,rgba(59,36,10,0.16),rgba(59,36,10,0.05) 40%,rgba(59,36,10,0.20)),url(../assets/tex-paper.jpg) center/cover;border:3px solid #8A6420;border-radius:22px;box-shadow:0 50px 84px -22px rgba(0,0,0,0.75),inset 0 1px 0 rgba(255,255,255,0.75),inset 0 -30px 44px rgba(59,36,10,0.18);padding:48px 56px 52px;opacity:0;animation:cardUp 0.7s cubic-bezier(0.33,0.9,0.3,1) 4.62s both;}
-.nbHead{font-weight:900;font-size:60px;line-height:1.4;color:#3D2208;border-bottom:3px solid #A8843E;padding-bottom:18px;}
-.nbRow{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed #C4A878;padding:27px 0;opacity:0;animation:rowIn 0.45s ease-out both;}
-.nbRow.last{border-bottom:none;padding-bottom:6px;}
-.nbName{font-weight:500;font-size:56px;line-height:1.35;color:#41301B;}
-.nbAmt{font-weight:700;font-size:58px;line-height:1.35;color:#41301B;}
-.deskSweep{position:absolute;top:-10%;bottom:-10%;left:0;width:420px;background:linear-gradient(90deg,transparent,rgba(255,240,200,0.13),transparent);transform:translateX(1250px) skewX(-16deg);opacity:0;pointer-events:none;z-index:6;}
-.propSheet{position:absolute;background:linear-gradient(172deg,rgba(59,36,10,0.14),rgba(59,36,10,0.04) 45%,rgba(59,36,10,0.16)),url(../assets/tex-paper.jpg) center/cover;border:2px solid #8A6420;border-radius:12px;box-shadow:0 30px 50px -18px rgba(0,0,0,0.7);overflow:hidden;}
-.propLines{position:absolute;left:26px;right:26px;top:34px;bottom:22px;background:repeating-linear-gradient(180deg,transparent 0 40px,rgba(122,90,46,0.4) 40px 43px);}
-@keyframes sheetFall{0%{transform:rotate(-4deg) translate(0,0);opacity:1}100%{transform:rotate(17deg) translate(-70px,460px);opacity:0.92}}
-@keyframes tearFall{0%{transform:rotate(0deg) translate(0,0);opacity:1}100%{transform:rotate(24deg) translate(-52px,310px);opacity:0.92}}
-@keyframes tiltSink{from{transform:rotate(0deg) translateY(0)}to{transform:rotate(-1.6deg) translateY(26px)}}
-/* ---------- CTA bar (S4) — fully inside the frame, stacked rows, no side tabs ---------- */
-@keyframes ctaIn{0%{opacity:0;transform:translateY(46px)}100%{opacity:1;transform:translateY(0)}}
-@keyframes ctaOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(34px)}}
-@keyframes ctaSheen{0%{transform:translateX(320px) skewX(-18deg);opacity:0}22%{opacity:0.30}58%{opacity:0.15}100%{transform:translateX(-320px) skewX(-18deg);opacity:0}}
-.ctaBar{position:absolute;left:64px;right:64px;bottom:40px;z-index:20;opacity:0;animation:ctaIn 0.55s cubic-bezier(0.33,0.9,0.3,1) 15.80s both,ctaOut 0.40s ease-in 19.05s both;}
-.ctaInner{position:relative;overflow:hidden;background:linear-gradient(170deg,rgba(52,31,12,0.92),rgba(22,12,3,0.97)),url(../assets/tex-darkwood.jpg) center/cover;border:2px solid rgba(201,151,63,0.9);border-radius:30px;padding:24px 34px 26px;box-shadow:0 44px 84px -22px rgba(0,0,0,0.8),inset 0 1px 0 rgba(255,226,170,0.45),inset 0 0 0 6px rgba(0,0,0,0.22),inset 0 0 0 8px rgba(201,151,63,0.32);display:flex;align-items:center;gap:26px;}
+@keyframes winS1{0%{opacity:1;transform:translateY(0)}92%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}
+@keyframes winS2{0%{opacity:0;transform:translateY(44px)}5%{opacity:1;transform:translateY(0)}95%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-30px)}}
+@keyframes winS3{0%{opacity:0;transform:translateY(30px)}7%{opacity:1;transform:translateY(0)}92%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-20px)}}
+@keyframes winS4{0%{opacity:0}10%{opacity:1}100%{opacity:1}}
+#s1{animation:winS1 4.40s linear 0s both;}
+#s2{animation:winS2 6.90s linear 4.05s both;}
+#s3{animation:winS3 4.95s linear 10.60s both;}
+#s4{animation:winS4 4.75s linear 15.15s both;}
+
+/* slow cinematic push inside scenes — continuous life, never a dead hold */
+.push{position:absolute;inset:0;}
+@keyframes pushA{from{transform:scale(1)}to{transform:scale(1.022)}}
+@keyframes pushB{from{transform:scale(1)}to{transform:scale(1.018)}}
+#s1 .push{animation:pushA 4.40s ease-out 0s both;}
+#s2 .push{animation:pushB 6.90s ease-out 4.05s both;}
+
+/* reel-12 word grammar: fly in, blur clears within 0.33s, soft settle */
+@keyframes wordIn{0%{opacity:0;transform:translateY(34px) scale(0.95);filter:blur(12px)}55%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes lineIn{0%{opacity:0;transform:translateY(26px);filter:blur(10px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ================= S1 — HOOK: the approved hero frame, animated ================= */
+.s1-head{position:absolute;top:350px;left:0;width:1080px;text-align:center;font-weight:900;font-size:205px;line-height:1.15;color:#382212;white-space:nowrap;}
+.s1-head .w1{display:inline-block;animation:wordIn 0.62s cubic-bezier(0.22,1,0.36,1) 0.02s both;}
+.s1-head .w2{display:inline-block;animation:wordIn 0.62s cubic-bezier(0.22,1,0.36,1) 0.30s both;}
+.stamp{position:absolute;top:620px;left:50%;margin-left:-280px;width:560px;height:210px;}
+.stamp-in{width:560px;height:210px;border:8px solid #c42a2a;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#c42a2a;font-weight:900;font-size:96px;line-height:1.1;animation:stampIn 0.50s cubic-bezier(0.2,1.4,0.4,1) 1.05s both;}
+@keyframes stampIn{0%{opacity:0;transform:rotate(3.5deg) scale(1.65)}55%{opacity:1;transform:rotate(3.5deg) scale(0.95)}78%{transform:rotate(3.5deg) scale(1.03)}100%{opacity:1;transform:rotate(3.5deg) scale(1)}}
+.s1-sub{position:absolute;top:900px;left:0;width:1080px;text-align:center;font-weight:500;font-size:68px;line-height:1.3;color:#604026;animation:fadeUp 0.55s ease 1.95s both;}
+
+/* ================= S2 — PAIN: headline + ONE clean ledger card ================= */
+.s2-h1{position:absolute;top:215px;left:0;width:1080px;text-align:center;font-weight:900;font-size:100px;line-height:1.25;color:#382212;white-space:nowrap;animation:lineIn 0.55s cubic-bezier(0.22,1,0.36,1) 4.15s both;}
+.s2-h2{position:absolute;top:355px;left:0;width:1080px;text-align:center;font-weight:900;font-size:124px;line-height:1.25;color:#382212;white-space:nowrap;animation:lineIn 0.55s cubic-bezier(0.22,1,0.36,1) 5.50s both;}
+.acc{color:#b85a1a;}
+.ledger{position:absolute;left:100px;top:620px;width:880px;background:#fffefa;border-radius:30px;box-shadow:0 26px 64px rgba(96,58,14,0.17),0 6px 18px rgba(96,58,14,0.08);padding:38px 54px 26px;animation:cardIn 0.65s cubic-bezier(0.22,1,0.36,1) 5.85s both,dimCard 1.10s ease 9.75s forwards;}
+@keyframes cardIn{from{opacity:0;transform:translateY(64px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dimCard{from{filter:saturate(1) brightness(1)}to{filter:saturate(0.68) brightness(0.975)}}
+.ledger-title{font-weight:900;font-size:54px;line-height:1.3;color:#382212;text-align:start;padding-bottom:16px;border-bottom:2px solid #ead9bd;}
+.lrow{display:flex;justify-content:space-between;align-items:center;padding:23px 4px;border-bottom:1.5px solid #efe3cb;animation:rowIn 0.50s ease both;}
+.lrow.last{border-bottom:none;}
+@keyframes rowIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.lname{font-weight:500;font-size:52px;line-height:1.3;color:#4a2c14;}
+.lamt{font-weight:900;font-size:52px;line-height:1.3;color:#382212;}
+#rowKhalil{animation:rowIn 0.50s ease 6.45s both,ghostRow 0.90s ease 8.55s forwards;}
+@keyframes ghostRow{from{opacity:1}to{opacity:0.34}}
+.sheet{position:absolute;left:64px;top:1000px;width:300px;height:196px;background:#fffefa;border-radius:10px;box-shadow:0 10px 26px rgba(96,58,14,0.16);z-index:12;padding:34px 30px;animation:sheetIn 0.40s ease 6.35s both,sheetOut 1.70s ease-in 7.35s forwards;}
+@keyframes sheetIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetOut{0%{transform:translate(0,0) rotate(0deg);opacity:1}30%{transform:translate(-46px,90px) rotate(-6deg);opacity:1}100%{transform:translate(-110px,330px) rotate(-13deg);opacity:0}}
+.sheet .ln{height:3px;background:#e3d3ae;border-radius:2px;margin-bottom:26px;}
+
+/* ================= S3 — SOLUTION: brand headline + phone + payoff ================= */
+.s3-h{position:absolute;top:215px;left:0;width:1080px;text-align:center;font-weight:900;font-size:118px;line-height:1.25;color:#382212;white-space:nowrap;animation:lineIn 0.55s cubic-bezier(0.22,1,0.36,1) 10.75s both;}
+.phoneWrap{position:absolute;top:430px;left:50%;margin-left:-220px;width:440px;animation:phoneIn 0.75s cubic-bezier(0.22,1,0.36,1) 11.15s both;}
+@keyframes phoneIn{from{opacity:0;transform:translateY(130px)}to{opacity:1;transform:translateY(0)}}
+.phone{background:#2a1a0c;border-radius:58px;padding:14px;box-shadow:0 34px 80px rgba(74,44,20,0.28),0 8px 22px rgba(74,44,20,0.18);animation:phoneFloat 5.2s ease-in-out 12.00s infinite alternate;}
+@keyframes phoneFloat{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+.screen{position:relative;width:412px;height:700px;border-radius:46px;overflow:hidden;background:#000;}
+.screen img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;}
+.notch{position:absolute;top:12px;left:50%;margin-left:-60px;width:120px;height:26px;border-radius:13px;background:#2a1a0c;z-index:2;}
+.pay1{position:absolute;top:1235px;left:0;width:1080px;text-align:center;font-weight:900;font-size:82px;line-height:1.3;color:#382212;white-space:nowrap;animation:lineIn 0.55s cubic-bezier(0.22,1,0.36,1) 12.20s both;}
+.pay2{position:absolute;top:1370px;left:0;width:1080px;text-align:center;font-weight:900;font-size:82px;line-height:1.3;color:#382212;white-space:nowrap;animation:lineIn 0.55s cubic-bezier(0.22,1,0.36,1) 13.90s both;}
+
+/* ================= S4 — CLOSE: reel 12's dark chocolate card, held ================= */
+.cta-card{position:absolute;left:70px;top:565px;width:940px;height:670px;background:linear-gradient(180deg,#251605,#1d1003);border-radius:26px;box-shadow:0 34px 90px rgba(74,44,10,0.35),0 10px 26px rgba(74,44,10,0.20);display:flex;flex-direction:column;align-items:center;padding-top:38px;animation:ctaIn 0.85s cubic-bezier(0.22,1,0.36,1) 15.25s both;}
+@keyframes ctaIn{from{opacity:0;transform:translateY(52px)}to{opacity:1;transform:translateY(0)}}
+.cta-dash{width:110px;height:6px;border-radius:3px;background:#cf8438;}
+.cta-chip{margin-top:16px;width:118px;height:118px;background:#fdfbf6;border-radius:28px;display:flex;align-items:center;justify-content:center;}
+.cta-chip img{width:76px;height:76px;display:block;}
+.cta-brand{margin-top:22px;font-weight:900;font-size:84px;line-height:1.2;color:#f3e9d2;}
+.cta-try{font-weight:900;font-size:90px;line-height:1.25;color:#f3e9d2;}
+.cta-url{margin-top:12px;font-weight:500;font-size:57px;line-height:1.3;color:#dcc48f;}
+.cta-pill{margin-top:28px;background:#a34d21;border-radius:999px;padding:24px 52px;font-weight:900;font-size:62px;line-height:1.15;color:#fdf3df;}
 </style>
 </head>
 <body>
 <div class="stage" data-composition-id="millionsign" data-duration="19.9" data-fps="60" data-width="1080" data-height="1920">
-  <div class="wall"></div><div class="lightpool"></div><div class="glowA"></div><div class="glowB"></div>
+  <div class="glowTR"></div>
+  <div class="glowBL"></div>
 
-  <!-- ===== Scene 1 (0-4.62s): THE SIGN — complete from frame 1, fills the frame ===== -->
+  <!-- S1 · HOOK 0.00–4.40 -->
   <div class="scene" id="s1">
-    <div class="camA">
-      <div class="plaqueWrap">
-        <div class="plaque" style="animation:plaqueShake 0.25s linear 0.74s both">
-          <div class="plaqueBg"></div>
-          <span class="screw" style="top:20px;inset-inline-start:20px"></span>
-          <span class="screw" style="top:20px;inset-inline-end:20px"></span>
-          <span class="screw" style="bottom:20px;inset-inline-start:20px"></span>
-          <span class="screw" style="bottom:20px;inset-inline-end:20px"></span>
-          <div class="plaqueIn">
-            <div class="engrave signMain">الدَّيْن مَمْنُوع</div>
-            <div style="margin-top:40px"><span class="stamp" style="animation:stampSlam 0.34s cubic-bezier(0.3,1.4,0.4,1) 0.38s both">مَنْعًا بَاتًّا</span></div>
-            <div class="signDiv"></div>
-            <div class="engrave cond">لا صبر أيوب</div>
-            <div class="engrave cond">ولا عمر نوح</div>
-            <div class="engrave cond">ولا كنوز سليمان</div>
-            <div class="engrave laugh">والدفع بعد <span class="ltrnum" dir="ltr">99</span> سنة… أو يجيب أبوه</div>
-            <div class="tailzone"></div>
-            <div style="flex:1"></div>
-          </div>
-          <div class="plaqueSweep" style="animation:sweepX 1.5s ease-in-out 1.7s both"></div>
-        </div>
-      </div>
+    <div class="push">
+      <div class="s1-head"><span class="w1">الدَّيْنُ</span> <span class="w2">مَمْنُوع</span></div>
+      <div class="stamp"><div class="stamp-in">مَنْعًا بَاتًّا</div></div>
+      <div class="s1-sub">هاللافتة معلّقة بكلّ محلّ</div>
     </div>
   </div>
 
-  <!-- ===== Scene 2 (4.30-11.22s): NOTEBOOK — camera glides down to the desk ===== -->
+  <!-- S2 · PAIN 4.05–10.95 -->
   <div class="scene" id="s2">
-    <div class="camB">
-      <div style="animation:tiltSink 0.5s ease-in 10.55s both">
-        <div class="brandBadge"><img src="../assets/storepos-icon.png" alt=""></div>
-        <div style="padding-top:110px;text-align:center">
-          <div class="line1" style="font-size:92px;animation-delay:4.38s">والمشكلة مو بالدَّيْن…</div>
-          <div style="margin-top:6px"><span class="punch" style="font-size:108px;animation-delay:5.50s"><span class="pls" style="animation-delay:6.2s">المشكلة بالدَّفْتَر</span></span></div>
-        </div>
-        <div class="nbCard">
-          <div class="nbHead">ديون الشهر</div>
-          <div class="nbRow" style="animation-delay:4.95s">
-            <span class="nbName">أبو أحمد</span>
-            <span class="nbAmt"><span class="ltrnum" dir="ltr">40,000</span> ل.س</span>
-          </div>
-          <div class="nbRow" style="animation-delay:5.15s">
-            <span class="nbName">أم سامر</span>
-            <span class="nbAmt"><span class="ltrnum" dir="ltr">12,500</span> ل.س</span>
-          </div>
-          <div class="nbRow" style="animation-delay:5.35s">
-            <span class="nbName" style="animation:nameFade 0.8s ease-in 8.30s both">خليل</span>
-            <span class="nbAmt" style="animation:nameFade 0.8s ease-in 8.30s both"><span class="ltrnum" dir="ltr">78,000</span> ل.س</span>
-          </div>
-          <div class="nbRow" style="animation-delay:5.55s">
-            <span class="nbName">أبو وديع</span>
-            <span class="nbAmt"><span class="ltrnum" dir="ltr">31,250</span> ل.س</span>
-          </div>
-          <div class="nbRow last" style="animation-delay:5.75s">
-            <span class="nbName">سعيد</span>
-            <span class="nbAmt"><span class="ltrnum" dir="ltr">22,750</span> ل.س</span>
-          </div>
-          <!-- torn corner (دين بيصير ذكرى 9.16-10.66) — over the card corner only, never over text -->
-          <div style="position:absolute;top:0;inset-inline-end:0;width:200px;height:148px;background:url(../assets/tex-paper.jpg) center/cover;clip-path:polygon(0 0,100% 0,100% 100%,40% 80%,0 44%);box-shadow:0 10px 20px rgba(0,0,0,0.35);animation:tearFall 1.0s cubic-bezier(0.5,0,0.8,0.4) 9.50s both"></div>
-          <div style="position:absolute;inset:0;background:rgba(46,26,8,0.16);opacity:0;animation:fadeTo 0.8s ease-in 10.15s both"></div>
-        </div>
-        <!-- desk props: archive sheets + the loose sheet that is lost (ورقة بتضيع 6.88-8.02) -->
-        <div class="propSheet" style="width:420px;height:240px;left:84px;bottom:96px;transform:rotate(-3deg)"><div class="propLines"></div></div>
-        <div class="propSheet" style="width:350px;height:200px;right:96px;bottom:330px;transform:rotate(2.5deg);opacity:0.85"><div class="propLines"></div></div>
-        <div class="propSheet" style="width:380px;height:220px;right:110px;bottom:84px;animation:sheetFall 0.95s cubic-bezier(0.5,0,0.8,0.4) 6.95s both"><div class="propLines"></div></div>
-        <div style="position:absolute;left:560px;bottom:150px;width:300px;height:20px;border-radius:10px;background:linear-gradient(90deg,#8A5A1A,#C9973F 55%,#5E4210);transform:rotate(-24deg);box-shadow:0 12px 22px rgba(0,0,0,0.5)"></div>
-        <div class="deskSweep" style="animation:sweepX 1.4s ease-in-out 5.2s both"></div>
-        <div class="deskSweep" style="animation:sweepX 1.4s ease-in-out 8.6s both"></div>
+    <div class="push">
+      <div class="s2-h1">والمشكلة مو بالدَّيْن...</div>
+      <div class="s2-h2">المشكلة <span class="acc">بالدَّفْتَر</span></div>
+      <div class="ledger">
+        <div class="ledger-title">ديون الشهر</div>
+        <div class="lrow" style="animation-delay:6.15s"><span class="lname">أبو أحمد</span><span class="lamt">40,000 ل.س</span></div>
+        <div class="lrow" style="animation-delay:6.30s"><span class="lname">أم سامر</span><span class="lamt">12,500 ل.س</span></div>
+        <div class="lrow" id="rowKhalil"><span class="lname">خليل</span><span class="lamt">78,000 ل.س</span></div>
+        <div class="lrow last" style="animation-delay:6.60s"><span class="lname">سعيد</span><span class="lamt">22,750 ل.س</span></div>
       </div>
+      <div class="sheet"><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
     </div>
   </div>
 
-  <!-- ===== Scene 3 (10.90-15.97s): SOLUTION — the app line engraves onto the sign ===== -->
+  <!-- S3 · SOLUTION 10.60–15.55 -->
   <div class="scene" id="s3">
-    <div class="camC">
-      <div class="plaqueWrap">
-        <div class="plaque">
-          <div class="plaqueBg"></div>
-          <span class="screw" style="top:20px;inset-inline-start:20px"></span>
-          <span class="screw" style="top:20px;inset-inline-end:20px"></span>
-          <span class="screw" style="bottom:20px;inset-inline-start:20px"></span>
-          <span class="screw" style="bottom:20px;inset-inline-end:20px"></span>
-          <div style="position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 38%,rgba(255,205,120,0.20),transparent 65%);opacity:0;animation:fadeTo 0.8s ease-in 10.95s both"></div>
-          <div class="plaqueIn">
-            <div class="engrave signMain">الدَّيْن مَمْنُوع</div>
-            <div style="margin-top:40px"><span class="stamp">مَنْعًا بَاتًّا</span></div>
-            <div class="signDiv"></div>
-            <div class="engrave cond">لا صبر أيوب</div>
-            <div class="engrave cond">ولا عمر نوح</div>
-            <div class="engrave cond">ولا كنوز سليمان</div>
-            <div class="engrave laugh">والدفع بعد <span class="ltrnum" dir="ltr">99</span> سنة… أو يجيب أبوه</div>
-            <div class="tailzone">
-              <div class="newline"><span style="display:inline-block;opacity:0;animation:engraveNew 0.9s ease-out 12.30s both">الدَّيْن بينكتب لحالو…</span> <span style="display:inline-block;opacity:0;animation:engraveNew 0.9s ease-out 13.90s both">وبيتذكَّر لحالو</span></div>
-            </div>
-            <div style="flex:1"></div>
-          </div>
-          <div class="plaqueSweep" style="animation:sweepX 1.5s ease-in-out 11.05s both"></div>
-          <div class="plaqueSweep" style="animation:sweepX 1.5s ease-in-out 14.30s both"></div>
+    <div class="s3-h">بـ«متجري POS»</div>
+    <div class="phoneWrap">
+      <div class="phone">
+        <div class="screen">
+          <img src="../assets/pos-shot.jpg" alt="">
+          <div class="notch"></div>
         </div>
       </div>
     </div>
+    <div class="pay1">الدَّيْن بينكتب لحالو...</div>
+    <div class="pay2">وبيتذكّر <span class="acc">لحالو</span></div>
   </div>
 
-  <!-- ===== Scene 4 (15.65-19.90s): CTA over the SHARP completed sign + LOOP ===== -->
+  <!-- S4 · CLOSE 15.15–19.90 -->
   <div class="scene" id="s4">
-    <div class="camD">
-      <div class="plaqueWrap">
-        <div class="plaque">
-          <div class="plaqueBg"></div>
-          <span class="screw" style="top:20px;inset-inline-start:20px"></span>
-          <span class="screw" style="top:20px;inset-inline-end:20px"></span>
-          <span class="screw" style="bottom:20px;inset-inline-start:20px"></span>
-          <span class="screw" style="bottom:20px;inset-inline-end:20px"></span>
-          <div class="plaqueIn">
-            <div class="engrave signMain">الدَّيْن مَمْنُوع</div>
-            <div style="margin-top:40px"><span class="stamp">مَنْعًا بَاتًّا</span></div>
-            <div class="signDiv"></div>
-            <div class="engrave cond">لا صبر أيوب</div>
-            <div class="engrave cond">ولا عمر نوح</div>
-            <div class="engrave cond">ولا كنوز سليمان</div>
-            <div class="engrave laugh">والدفع بعد <span class="ltrnum" dir="ltr">99</span> سنة… أو يجيب أبوه</div>
-            <div class="tailzone">
-              <div class="newline" style="animation:newGlowPulse 1.7s ease-in-out 18.20s both">الدَّيْن بينكتب لحالو… وبيتذكَّر لحالو</div>
-            </div>
-            <div style="flex:1"></div>
-          </div>
-          <div class="plaqueSweep" style="animation:sweepX 1.05s ease-in-out 18.80s both"></div>
-        </div>
-      </div>
-    </div>
-    <div class="ctaBar">
-      <div class="ctaInner">
-        <div style="position:absolute;top:0;bottom:0;width:220px;background:linear-gradient(90deg,transparent,rgba(255,236,190,0.20),transparent);pointer-events:none;animation:ctaSheen 1.6s ease-in-out 16.5s both"></div>
-        <img src="../assets/storepos-icon.png" alt="" style="width:96px;height:96px;background:rgba(255,253,247,0.94);border-radius:24px;padding:7px;flex-shrink:0">
-        <div style="text-align:start">
-          <div style="font-weight:900;font-size:58px;line-height:1.35;color:#F7E8CE">جرّبه مجاناً 3 أيام</div>
-          <div dir="ltr" style="font-weight:500;font-size:38px;line-height:1.4;color:#EAD09E;unicode-bidi:isolate;margin-top:4px">louay0khaled.github.io/storepos</div>
-          <div style="margin-top:10px"><span style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(165deg,#D07A2E,#8A4416);color:#FFF6E8;border-radius:999px;padding:7px 22px;box-shadow:inset 0 1px 0 rgba(255,226,170,0.55)"><span style="font-weight:500;font-size:36px;line-height:1.35">واتساب</span><span dir="ltr" style="font-weight:900;font-size:42px;line-height:1.35;unicode-bidi:isolate">0992705838</span></span></div>
-        </div>
-      </div>
+    <div class="cta-card">
+      <div class="cta-dash"></div>
+      <div class="cta-chip"><img src="../assets/storepos-icon.png" alt=""></div>
+      <div class="cta-brand">متجري POS</div>
+      <div class="cta-try">جرّبه مجانًا 3 أيام</div>
+      <div class="cta-url" dir="ltr">louay0khaled.github.io/storepos</div>
+      <div class="cta-pill">واتساب <span dir="ltr">0992705838</span></div>
     </div>
   </div>
 
-  <div class="vignette"></div><div class="grain"></div>
+  <div class="chip"><img src="../assets/storepos-icon.png" alt=""></div>
 </div>
 </body>
 </html>
