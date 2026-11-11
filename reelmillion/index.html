@@ -23,27 +23,27 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
 .chip img{width:118px;height:118px;display:block;}
 
 /* ---------- scene windows — tuned to MEASURED VO words (gates-v3-words.json):
-   hook phrase 0.00-1.96 / subline 1.96-4.00 / pain headline 4.00-6.86
-   paper 6.86-8.02 / forgotten-name 8.02-9.16 / debt-memory 9.16-10.66
-   brand 10.66-12.18 / writes-itself 12.18-13.86 / reminds-itself 13.86-15.20
-   closing VO 15.20-19.38, tail to 19.90.
-   S1 0-4.40 / S2 4.05-10.95 / S3 10.60-15.55 / S4 15.15-19.90 (crossfades on speech boundaries) */
+   hook phrase 0.00-1.88 / subline 1.88-3.78 / pain headline 3.78-6.60
+   paper 6.60-7.82 / forgotten-name 7.82-8.78 / debt-memory 8.78-9.92
+   brand 9.92-11.42 / writes-itself 11.42-13.12 / reminds-itself 13.12-14.52
+   closing VO 14.52-19.38, tail to 19.90.
+   S1 0-4.18 / S2 3.83-10.21 / S3 9.86-14.87 / S4 14.47-19.90 (crossfades on speech boundaries) */
 .scene{position:absolute;inset:0;opacity:0;z-index:10;}
-@keyframes winS1{0%{opacity:1;transform:translateY(0)}92%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}
-@keyframes winS2{0%{opacity:0;transform:translateY(44px)}5%{opacity:1;transform:translateY(0)}95%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-30px)}}
-@keyframes winS3{0%{opacity:0;transform:translateY(30px)}7%{opacity:1;transform:translateY(0)}92%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-20px)}}
-@keyframes winS4{0%{opacity:0}10%{opacity:1}100%{opacity:1}}
-#s1{animation:winS1 4.40s linear 0s both;}
-#s2{animation:winS2 6.90s linear 4.05s both;}
-#s3{animation:winS3 4.95s linear 10.60s both;}
-#s4{animation:winS4 4.75s linear 15.15s both;}
+@keyframes winS1{0%{opacity:1;transform:translateY(0)}91.6%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}
+@keyframes winS2{0%{opacity:0;transform:translateY(44px)}5.4%{opacity:1;transform:translateY(0)}94.6%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-30px)}}
+@keyframes winS3{0%{opacity:0;transform:translateY(30px)}6.9%{opacity:1;transform:translateY(0)}92.1%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-20px)}}
+@keyframes winS4{0%{opacity:0}8.7%{opacity:1}100%{opacity:1}}
+#s1{animation:winS1 4.18s linear 0s both;}
+#s2{animation:winS2 6.38s linear 3.83s both;}
+#s3{animation:winS3 5.01s linear 9.86s both;}
+#s4{animation:winS4 5.43s linear 14.47s both;}
 
 /* slow cinematic push inside scenes — continuous life, never a dead hold */
 .push{position:absolute;inset:0;}
 @keyframes pushA{from{transform:scale(1)}to{transform:scale(1.022)}}
 @keyframes pushB{from{transform:scale(1)}to{transform:scale(1.018)}}
-#s1 .push{animation:pushA 4.40s ease-out 0s both;}
-#s2 .push{animation:pushB 6.90s ease-out 4.05s both;}
+#s1 .push{animation:pushA 4.18s ease-out 0s both;}
+#s2 .push{animation:pushB 6.38s ease-out 3.83s both;}
 
 /* reel-12 word grammar: fly in, blur clears within 0.33s, soft settle */
 @keyframes wordIn{0%{opacity:0;transform:translateY(34px) scale(0.95);filter:blur(12px)}55%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
@@ -53,17 +53,17 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
 /* ================= S1 — HOOK: the approved hero frame, animated ================= */
 .s1-head{position:absolute;top:350px;left:0;width:1080px;text-align:center;font-weight:900;font-size:205px;line-height:1.15;color:#382212;white-space:nowrap;}
 .s1-head .w1{display:inline-block;animation:wordIn 0.62s cubic-bezier(0.22,1,0.36,1) 0.02s both;}
-.s1-head .w2{display:inline-block;animation:wordIn 0.62s cubic-bezier(0.22,1,0.36,1) 0.30s both;}
+.s1-head .w2{display:inline-block;animation:wordIn 0.62s cubic-bezier(0.22,1,0.36,1) 0.16s both;}
 .stamp{position:absolute;top:620px;left:50%;margin-left:-280px;width:560px;height:210px;}
-.stamp-in{width:560px;height:210px;border:8px solid #c42a2a;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#c42a2a;font-weight:900;font-size:96px;line-height:1.1;animation:stampIn 0.50s cubic-bezier(0.2,1.4,0.4,1) 1.05s both;}
+.stamp-in{width:560px;height:210px;border:8px solid #c42a2a;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#c42a2a;font-weight:900;font-size:96px;line-height:1.1;animation:stampIn 0.50s cubic-bezier(0.2,1.4,0.4,1) 1.01s both;}
 @keyframes stampIn{0%{opacity:0;transform:rotate(3.5deg) scale(1.65)}55%{opacity:1;transform:rotate(3.5deg) scale(0.95)}78%{transform:rotate(3.5deg) scale(1.03)}100%{opacity:1;transform:rotate(3.5deg) scale(1)}}
-.s1-sub{position:absolute;top:900px;left:0;width:1080px;text-align:center;font-weight:500;font-size:68px;line-height:1.3;color:#604026;animation:fadeUp 0.55s ease 1.95s both;}
+.s1-sub{position:absolute;top:900px;left:0;width:1080px;text-align:center;font-weight:500;font-size:68px;line-height:1.3;color:#604026;animation:fadeUp 0.55s ease 1.87s both;}
 
 /* ================= S2 — PAIN: headline + ONE clean ledger card ================= */
-.s2-h1{position:absolute;top:215px;left:0;width:1080px;text-align:center;font-weight:900;font-size:100px;line-height:1.25;color:#382212;white-space:nowrap;animation:lineIn 0.55s cubic-bezier(0.22,1,0.36,1) 4.15s both;}
-.s2-h2{position:absolute;top:355px;left:0;width:1080px;text-align:center;font-weight:900;font-size:124px;line-height:1.25;color:#382212;white-space:nowrap;animation:lineIn 0.55s cubic-bezier(0.22,1,0.36,1) 5.50s both;}
+.s2-h1{position:absolute;top:215px;left:0;width:1080px;text-align:center;font-weight:900;font-size:100px;line-height:1.25;color:#382212;white-space:nowrap;animation:lineIn 0.55s cubic-bezier(0.22,1,0.36,1) 3.93s both;}
+.s2-h2{position:absolute;top:355px;left:0;width:1080px;text-align:center;font-weight:900;font-size:124px;line-height:1.25;color:#382212;white-space:nowrap;animation:lineIn 0.55s cubic-bezier(0.22,1,0.36,1) 5.28s both;}
 .acc{color:#b85a1a;}
-.ledger{position:absolute;left:100px;top:620px;width:880px;background:#fffefa;border-radius:30px;box-shadow:0 26px 64px rgba(96,58,14,0.17),0 6px 18px rgba(96,58,14,0.08);padding:38px 54px 26px;animation:cardIn 0.65s cubic-bezier(0.22,1,0.36,1) 5.85s both,dimCard 1.10s ease 9.75s forwards;}
+.ledger{position:absolute;left:100px;top:620px;width:880px;background:#fffefa;border-radius:30px;box-shadow:0 26px 64px rgba(96,58,14,0.17),0 6px 18px rgba(96,58,14,0.08);padding:38px 54px 26px;animation:cardIn 0.65s cubic-bezier(0.22,1,0.36,1) 5.65s both,dimCard 1.10s ease 9.01s forwards;}
 @keyframes cardIn{from{opacity:0;transform:translateY(64px)}to{opacity:1;transform:translateY(0)}}
 @keyframes dimCard{from{filter:saturate(1) brightness(1)}to{filter:saturate(0.68) brightness(0.975)}}
 .ledger-title{font-weight:900;font-size:54px;line-height:1.3;color:#382212;text-align:start;padding-bottom:16px;border-bottom:2px solid #ead9bd;}
@@ -72,27 +72,27 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
 @keyframes rowIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 .lname{font-weight:500;font-size:52px;line-height:1.3;color:#4a2c14;}
 .lamt{font-weight:900;font-size:52px;line-height:1.3;color:#382212;}
-#rowKhalil{animation:rowIn 0.50s ease 6.45s both,ghostRow 0.90s ease 8.55s forwards;}
+#rowKhalil{animation:rowIn 0.50s ease 6.25s both,ghostRow 0.90s ease 8.35s forwards;}
 @keyframes ghostRow{from{opacity:1}to{opacity:0.34}}
-.sheet{position:absolute;left:64px;top:1000px;width:300px;height:196px;background:#fffefa;border-radius:10px;box-shadow:0 10px 26px rgba(96,58,14,0.16);z-index:12;padding:34px 30px;animation:sheetIn 0.40s ease 6.35s both,sheetOut 1.70s ease-in 7.35s forwards;}
+.sheet{position:absolute;left:64px;top:1000px;width:300px;height:196px;background:#fffefa;border-radius:10px;box-shadow:0 10px 26px rgba(96,58,14,0.16);z-index:12;padding:34px 30px;animation:sheetIn 0.40s ease 6.15s both,sheetOut 1.70s ease-in 7.09s forwards;}
 @keyframes sheetIn{from{opacity:0}to{opacity:1}}
 @keyframes sheetOut{0%{transform:translate(0,0) rotate(0deg);opacity:1}30%{transform:translate(-46px,90px) rotate(-6deg);opacity:1}100%{transform:translate(-110px,330px) rotate(-13deg);opacity:0}}
 .sheet .ln{height:3px;background:#e3d3ae;border-radius:2px;margin-bottom:26px;}
 
 /* ================= S3 — SOLUTION: brand headline + phone + payoff ================= */
-.s3-h{position:absolute;top:215px;left:0;width:1080px;text-align:center;font-weight:900;font-size:118px;line-height:1.25;color:#382212;white-space:nowrap;animation:lineIn 0.55s cubic-bezier(0.22,1,0.36,1) 10.75s both;}
-.phoneWrap{position:absolute;top:430px;left:50%;margin-left:-220px;width:440px;animation:phoneIn 0.75s cubic-bezier(0.22,1,0.36,1) 11.15s both;}
+.s3-h{position:absolute;top:215px;left:0;width:1080px;text-align:center;font-weight:900;font-size:118px;line-height:1.25;color:#382212;white-space:nowrap;animation:lineIn 0.55s cubic-bezier(0.22,1,0.36,1) 10.01s both;}
+.phoneWrap{position:absolute;top:430px;left:50%;margin-left:-220px;width:440px;animation:phoneIn 0.75s cubic-bezier(0.22,1,0.36,1) 10.41s both;}
 @keyframes phoneIn{from{opacity:0;transform:translateY(130px)}to{opacity:1;transform:translateY(0)}}
-.phone{background:#2a1a0c;border-radius:58px;padding:14px;box-shadow:0 34px 80px rgba(74,44,20,0.28),0 8px 22px rgba(74,44,20,0.18);animation:phoneFloat 5.2s ease-in-out 12.00s infinite alternate;}
+.phone{background:#2a1a0c;border-radius:58px;padding:14px;box-shadow:0 34px 80px rgba(74,44,20,0.28),0 8px 22px rgba(74,44,20,0.18);animation:phoneFloat 5.2s ease-in-out 11.26s infinite alternate;}
 @keyframes phoneFloat{from{transform:translateY(0)}to{transform:translateY(-10px)}}
 .screen{position:relative;width:412px;height:700px;border-radius:46px;overflow:hidden;background:#000;}
 .screen img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;}
 .notch{position:absolute;top:12px;left:50%;margin-left:-60px;width:120px;height:26px;border-radius:13px;background:#2a1a0c;z-index:2;}
-.pay1{position:absolute;top:1235px;left:0;width:1080px;text-align:center;font-weight:900;font-size:82px;line-height:1.3;color:#382212;white-space:nowrap;animation:lineIn 0.55s cubic-bezier(0.22,1,0.36,1) 12.20s both;}
-.pay2{position:absolute;top:1370px;left:0;width:1080px;text-align:center;font-weight:900;font-size:82px;line-height:1.3;color:#382212;white-space:nowrap;animation:lineIn 0.55s cubic-bezier(0.22,1,0.36,1) 13.90s both;}
+.pay1{position:absolute;top:1235px;left:0;width:1080px;text-align:center;font-weight:900;font-size:82px;line-height:1.3;color:#382212;white-space:nowrap;animation:lineIn 0.55s cubic-bezier(0.22,1,0.36,1) 11.44s both;}
+.pay2{position:absolute;top:1370px;left:0;width:1080px;text-align:center;font-weight:900;font-size:82px;line-height:1.3;color:#382212;white-space:nowrap;animation:lineIn 0.55s cubic-bezier(0.22,1,0.36,1) 13.16s both;}
 
 /* ================= S4 — CLOSE: reel 12's dark chocolate card, held ================= */
-.cta-card{position:absolute;left:70px;top:565px;width:940px;height:670px;background:linear-gradient(180deg,#251605,#1d1003);border-radius:26px;box-shadow:0 34px 90px rgba(74,44,10,0.35),0 10px 26px rgba(74,44,10,0.20);display:flex;flex-direction:column;align-items:center;padding-top:38px;animation:ctaIn 0.85s cubic-bezier(0.22,1,0.36,1) 15.25s both;}
+.cta-card{position:absolute;left:70px;top:565px;width:940px;height:670px;background:linear-gradient(180deg,#251605,#1d1003);border-radius:26px;box-shadow:0 34px 90px rgba(74,44,10,0.35),0 10px 26px rgba(74,44,10,0.20);display:flex;flex-direction:column;align-items:center;padding-top:38px;animation:ctaIn 0.85s cubic-bezier(0.22,1,0.36,1) 14.57s both;}
 @keyframes ctaIn{from{opacity:0;transform:translateY(52px)}to{opacity:1;transform:translateY(0)}}
 .cta-dash{width:110px;height:6px;border-radius:3px;background:#cf8438;}
 .cta-chip{margin-top:16px;width:118px;height:118px;background:#fdfbf6;border-radius:28px;display:flex;align-items:center;justify-content:center;}
@@ -108,7 +108,7 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
   <div class="glowTR"></div>
   <div class="glowBL"></div>
 
-  <!-- S1 · HOOK 0.00–4.40 -->
+  <!-- S1 · HOOK 0.00–4.18 -->
   <div class="scene" id="s1">
     <div class="push">
       <div class="s1-head"><span class="w1">الدَّيْنُ</span> <span class="w2">مَمْنُوع</span></div>
@@ -117,23 +117,23 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
     </div>
   </div>
 
-  <!-- S2 · PAIN 4.05–10.95 -->
+  <!-- S2 · PAIN 3.83–10.21 -->
   <div class="scene" id="s2">
     <div class="push">
       <div class="s2-h1">والمشكلة مو بالدَّيْن...</div>
       <div class="s2-h2">المشكلة <span class="acc">بالدَّفْتَر</span></div>
       <div class="ledger">
         <div class="ledger-title">ديون الشهر</div>
-        <div class="lrow" style="animation-delay:6.15s"><span class="lname">أبو أحمد</span><span class="lamt">40,000 ل.س</span></div>
-        <div class="lrow" style="animation-delay:6.30s"><span class="lname">أم سامر</span><span class="lamt">12,500 ل.س</span></div>
+        <div class="lrow" style="animation-delay:5.95s"><span class="lname">أبو أحمد</span><span class="lamt">40,000 ل.س</span></div>
+        <div class="lrow" style="animation-delay:6.10s"><span class="lname">أم سامر</span><span class="lamt">12,500 ل.س</span></div>
         <div class="lrow" id="rowKhalil"><span class="lname">خليل</span><span class="lamt">78,000 ل.س</span></div>
-        <div class="lrow last" style="animation-delay:6.60s"><span class="lname">سعيد</span><span class="lamt">22,750 ل.س</span></div>
+        <div class="lrow last" style="animation-delay:6.40s"><span class="lname">سعيد</span><span class="lamt">22,750 ل.س</span></div>
       </div>
       <div class="sheet"><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
     </div>
   </div>
 
-  <!-- S3 · SOLUTION 10.60–15.55 -->
+  <!-- S3 · SOLUTION 9.86–14.87 -->
   <div class="scene" id="s3">
     <div class="s3-h">بـ«متجري POS»</div>
     <div class="phoneWrap">
@@ -148,7 +148,7 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
     <div class="pay2">وبيتذكّر <span class="acc">لحالو</span></div>
   </div>
 
-  <!-- S4 · CLOSE 15.15–19.90 -->
+  <!-- S4 · CLOSE 14.47–19.90 -->
   <div class="scene" id="s4">
     <div class="cta-card">
       <div class="cta-dash"></div>
