@@ -1,0 +1,190 @@
+name: Render Million Reel (اللافتة)
+
+# Renders the StorePOS million reel «اللافتة» (HyperFrames composition in
+# ./reelmillion) on GitHub's runners — the local VM blocks this render with
+# EPERM writes. Produces ONE artifact: million-reel-final
+# (reel-million-sign-final.mp4 + reel-million-sign-cover.jpg).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: Render + mux + gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    env:
+      # Keep every tool's temp/cache inside the workspace (roomy on runners,
+      # and mirrors the proven local recipe which required TMPDIR on disk).
+      HF_TMP: ${{ github.workspace }}/.hf-tmp
+      PUPPETEER_CACHE_DIR: ${{ github.workspace }}/.puppeteer-cache
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install ffmpeg + headless-Chrome system libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          # Libraries chrome-headless-shell needs on Ubuntu runners.
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libnspr4 libdbus-1-3 \
+            libatk1.0-0 libatk-bridge2.0-0 libatspi2.0-0 \
+            libcups2 libdrm2 libxcb1 libxkbcommon0 \
+            libx11-6 libxcomposite1 libxdamage1 libxext6 libxfixes3 libxrandr2 \
+            libgbm1 libpango-1.0-0 libcairo2 || true
+          # libasound name differs between Ubuntu 22.04 (libasound2) and 24.04 (libasound2t64).
+          sudo apt-get install -y --no-install-recommends libasound2t64 \
+            || sudo apt-get install -y --no-install-recommends libasound2 || true
+
+      - name: Install HyperFrames 0.9.26
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Install into the repo root: the npm project root IS the directory
+          # that contains reelmillion/ and assets/, and the render runs from
+          # here so the composition sits INSIDE the project directory.
+          [ -f package.json ] || npm init -y >/dev/null 2>&1
+          npm install --no-save hyperframes@0.9.26
+          ./node_modules/.bin/hyperframes --version || true
+
+      - name: Install chrome-headless-shell for HyperFrames
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$PUPPETEER_CACHE_DIR"
+          # HyperFrames 0.9.26 depends on @puppeteer/browsers — use its own
+          # toolchain to fetch a matching chrome-headless-shell.
+          ./node_modules/.bin/browsers install chrome-headless-shell@stable \
+            --path "$PUPPETEER_CACHE_DIR"
+          BIN="$(find "$PUPPETEER_CACHE_DIR" -type f -name 'chrome-headless-shell' | head -n 1)"
+          if [ -z "$BIN" ]; then
+            echo "::error::chrome-headless-shell binary not found after install"
+            find "$PUPPETEER_CACHE_DIR" -maxdepth 4 -print || true
+            exit 1
+          fi
+          chmod +x "$BIN" || true
+          echo "HYPERFRAMES_BROWSER_PATH=$BIN" >> "$GITHUB_ENV"
+          echo "Installed browser: $BIN"
+
+      - name: Show tool versions (diagnosis)
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "node:    $(node --version)"
+          echo "npm:     $(npm --version)"
+          echo "ffmpeg:  $(ffmpeg -version | head -n 1)"
+          echo "ffprobe: $(ffprobe -version | head -n 1)"
+          echo "browser: $HYPERFRAMES_BROWSER_PATH"
+          "$HYPERFRAMES_BROWSER_PATH" --version || true
+          ls -la reelmillion assets
+
+      - name: Render visual (HyperFrames, 60fps)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HF_TMP"
+          # CWD = repo root (npm project root) so ./reelmillion/index.html is
+          # inside the project dir; ../assets/* resolves to ./assets/*.
+          # Composition root carries data-fps="60" + data-duration="19.9".
+          TMPDIR="$HF_TMP" ./node_modules/.bin/hyperframes render \
+            -c ./reelmillion/index.html \
+            -o ./reelmillion/visual.mp4 \
+            -f 60 -w 3
+          ls -la reelmillion/visual.mp4
+
+      - name: Mux visual + audio master → final
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Video stream copied untouched; audio = the locked, gate-verified
+          # master (19.90s). No -shortest: duration target is the master's.
+          ffmpeg -y \
+            -i reelmillion/visual.mp4 \
+            -i reelmillion/million-master.wav \
+            -map 0:v:0 -map 1:a:0 \
+            -c:v copy -c:a aac -b:a 192k \
+            -movflags +faststart \
+            reel-million-sign-final.mp4
+          ls -la reel-million-sign-final.mp4
+
+      - name: Extract cover frame (0.8s)
+        shell: bash
+        run: |
+          set -euo pipefail
+          ffmpeg -y -ss 0.8 -i reel-million-sign-final.mp4 \
+            -frames:v 1 -q:v 2 reel-million-sign-cover.jpg
+          ls -la reel-million-sign-cover.jpg
+
+      - name: Gates (ffprobe / loudness / freeze) → job summary
+        shell: bash
+        run: |
+          set -euo pipefail
+          FINAL=reel-million-sign-final.mp4
+          {
+            echo "## Million reel «اللافتة» — render gates"
+            echo ""
+            echo '### ffprobe'
+            echo '```'
+            ffprobe -v error \
+              -select_streams v:0 \
+              -show_entries stream=codec_name,width,height,avg_frame_rate,r_frame_rate,nb_frames \
+              -show_entries format=duration,size \
+              -of default=noprint_wrappers=1 "$FINAL"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          W="$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$FINAL")"
+          H="$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$FINAL")"
+          FPS="$(ffprobe -v error -select_streams v:0 -show_entries stream=avg_frame_rate -of csv=p=0 "$FINAL")"
+          echo "resolution=${W}x${H} avg_frame_rate=${FPS}"
+          if [ "$W" != "1080" ] || [ "$H" != "1920" ]; then
+            echo "::error::Unexpected resolution ${W}x${H} (expected 1080x1920)"
+            exit 1
+          fi
+          # avg_frame_rate is a fraction like 60/1 — require the 60fps family.
+          case "$FPS" in
+            60/1|60000/1000|59.94*|60000*) : ;;
+            *) echo "::error::Unexpected avg_frame_rate ${FPS} (expected 60/1)"; exit 1 ;;
+          esac
+
+          {
+            echo ""
+            echo '### Loudness (loudnorm measure — expect integrated ≈ −16 LUFS, true peak ≈ −1.5 dBTP)'
+            echo '```'
+            ffmpeg -hide_banner -i "$FINAL" -vn \
+              -af loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 \
+              | sed -n '/\[Parsed_loudnorm/,/^}/p' || true
+            echo '```'
+            echo ""
+            echo '### Freeze detect (n=0.003, d=0.5s — report only; near-static holds exist by design)'
+            echo '```'
+            ffmpeg -hide_banner -i "$FINAL" \
+              -vf freezedetect=n=0.003:d=0.5 -an -f null - 2>&1 \
+              | grep -E 'freeze_(start|end|duration)' || echo "(no freezes ≥ 0.5s detected)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload artifact — million-reel-final
+        uses: actions/upload-artifact@v4
+        with:
+          name: million-reel-final
+          path: |
+            reel-million-sign-final.mp4
+            reel-million-sign-cover.jpg
+          if-no-files-found: error
