@@ -49,9 +49,9 @@ jobs:
         run: |
           npx -y @puppeteer/browsers install chrome-headless-shell@stable --path "$GITHUB_WORKSPACE/.chrome"
           find "$GITHUB_WORKSPACE/.chrome" -name chrome-headless-shell -type f
-          BIN=$(find "$GITHUB_WORKSPACE/.chrome" -name chrome-headless-shell -type f | head -1)
-          mkdir -p "$GITHUB_WORKSPACE/.chrome/chrome-headless-shell/linux64/chrome-headless-shell-linux64"
-          cp "$BIN" "$GITHUB_WORKSPACE/.chrome/chrome-headless-shell/linux64/chrome-headless-shell-linux64/chrome-headless-shell"
+          SRC=$(dirname "$(find "$GITHUB_WORKSPACE/.chrome" -name chrome-headless-shell -type f | head -1)")
+          rm -rf "$GITHUB_WORKSPACE/.chrome/chrome-headless-shell/linux64/chrome-headless-shell-linux64"
+          cp -r "$SRC" "$GITHUB_WORKSPACE/.chrome/chrome-headless-shell/linux64/chrome-headless-shell-linux64/chrome-headless-shell"
           
 
       # ---- R3F golden shop-sign insert: deterministic frames, then sprite ----
