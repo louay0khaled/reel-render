@@ -69,7 +69,7 @@ jobs:
       - name: Tile sign frames into one sprite sheet
         run: |
           ffmpeg -y -v error -framerate 60 -i reelfollow/frames/f%03d.png \
-            -filter_complex "tile=9x15:format=argb" -frames:v 1 \
+            -filter_complex "tile=9x15,format=argb" -frames:v 1 \
             -c:v libwebp -lossless 1 reelfollow/sign-sprite.webp
           ls -la reelfollow/sign-sprite.webp reelfollow/frames | head -6
 
