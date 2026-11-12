@@ -1,0 +1,144 @@
+name: Render follow reel (self-contained)
+
+# Manual: Actions -> "Render follow reel (self-contained)" -> Run workflow.
+# Also runs automatically on every push to main (code changes), exactly like
+# render.yml. Flow: install -> R3F golden sign frames (135 PNG, CDP-driven)
+# -> tile them into ONE sign-sprite.webp -> HyperFrames 60fps render ->
+# mux follow-master.wav -> cover at settled S1 (2.3s) -> gates (ffprobe +
+# loudness) -> delivery via Release "render-output" (primary) + artifact.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: follow-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # ffmpeg (mux + cover + probes) and the shared-library set headless
+      # Chrome needs on a bare ubuntu runner.
+      - name: Install ffmpeg + Chrome runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg \
+            libnspr4 libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 \
+            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 \
+            libatspi2.0-0t64
+
+      - name: Install HyperFrames CLI
+        run: npm install -g hyperframes@0.9.26
+
+      # Puppeteer's full Chrome needs extra system libraries; the lightweight
+      # headless-shell build is what HyperFrames supports via env override.
+      - name: Install chrome-headless-shell
+        run: |
+          npx -y @puppeteer/browsers install chrome-headless-shell@stable --path "$GITHUB_WORKSPACE/.chrome"
+          find "$GITHUB_WORKSPACE/.chrome" -name chrome-headless-shell -type f
+
+      # ---- R3F golden shop-sign insert: deterministic frames, then sprite ----
+      - name: Build R3F sign app
+        working-directory: reelfollow/r3f
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+
+      - name: Render sign frames (135 PNG)
+        working-directory: reelfollow/r3f
+        env:
+          HYPERFRAMES_BROWSER_PATH: ${{ github.workspace }}/.chrome/chrome-headless-shell/linux64/chrome-headless-shell-linux64/chrome-headless-shell
+        run: node render-frames.mjs 135
+
+      - name: Tile sign frames into one sprite sheet
+        run: |
+          ffmpeg -y -v error -framerate 60 -i reelfollow/frames/f%03d.png \
+            -filter_complex "tile=9x15:format=argb" -frames:v 1 \
+            -c:v libwebp -lossless 1 reelfollow/sign-sprite.webp
+          ls -la reelfollow/sign-sprite.webp reelfollow/frames | head -6
+
+      # ---- HyperFrames comp (sprite composited inside via background steps) --
+      - name: Render composition at 60fps
+        env:
+          HYPERFRAMES_BROWSER_PATH: ${{ github.workspace }}/.chrome/chrome-headless-shell/linux64/chrome-headless-shell-linux64/chrome-headless-shell
+        run: hyperframes render -c ./reelfollow/index.html -o ./reelfollow/visual.mp4 -f 60 -w 3
+
+      - name: Mux audio (master WAV -> AAC 192k, video copied)
+        run: |
+          ffmpeg -y -v error -i reelfollow/visual.mp4 -i reelfollow/follow-master.wav \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 \
+            reelfollow/reel-follow-final.mp4
+
+      - name: Extract cover (settled S1 = approved hero frame v2, before the exit fade)
+        run: |
+          ffmpeg -y -v error -ss 2.10 -i reelfollow/reel-follow-final.mp4 \
+            -frames:v 1 -q:v 3 reelfollow/reel-follow-cover.jpg
+
+      - name: Gates (probe + loudness, reported to job summary)
+        run: |
+          P=reelfollow/reel-follow-final.mp4
+          ffprobe -v error -show_entries stream=codec_type,width,height,avg_frame_rate \
+            -show_entries format=duration,size -of default=noprint_wrappers=1 "$P" | tee probe.txt
+          grep -q "width=1080" probe.txt
+          grep -q "height=1920" probe.txt
+          grep -Eq "avg_frame_rate=(60/1|60000/1001)" probe.txt
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$P")
+          python3 -c "import sys; d=float('$DUR'); sys.exit(0 if 19.3 <= d <= 19.9 else 1)" \
+            || { echo "::error::duration $DUR outside 19.3-19.9s (master is 19.62s)"; exit 1; }
+          ffmpeg -i "$P" -map 0:a -af loudnorm=print_format=json -f null - 2> loud.txt || true
+          {
+            echo "## Follow reel — gates"
+            echo '```'
+            cat probe.txt
+            grep -A13 "Parsed_loudnorm" loud.txt || true
+            echo '```'
+            sha256sum "$P" reelfollow/reel-follow-cover.jpg reelfollow/sign-sprite.webp
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Primary delivery channel: a Release (repo file downloads of release
+      # assets). Assets are REPLACED on every run (--clobber) — always check
+      # the asset timestamp/sha256 in the job summary before trusting one.
+      - name: Deliver via Release (primary channel)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3; do
+            if gh release upload render-output \
+                 reelfollow/reel-follow-final.mp4 reelfollow/reel-follow-cover.jpg \
+                 --clobber --repo "$GITHUB_REPOSITORY"; then
+              echo "release upload OK (attempt $i)"
+              break
+            fi
+            echo "release upload attempt $i failed; retrying in 20s"
+            sleep 20
+            [ "$i" = 3 ] && exit 1
+          done
+
+      # Secondary channel (best-effort redundancy; failure here must not fail
+      # a good render — the Release above is the delivery of record).
+      - name: Upload artifact (secondary)
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: follow-render-output
+          path: |
+            reelfollow/reel-follow-final.mp4
+            reelfollow/reel-follow-cover.jpg
+            reelfollow/visual.mp4
+            reelfollow/sign-sprite.webp
+          retention-days: 14
+          compression-level: 0
