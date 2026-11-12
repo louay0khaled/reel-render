@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Follow HF — دعوة المتابعة والمشاركة (بأسلوب ريل 12)</title>
+<style>
+@font-face{font-family:"Thmanyah Serif Display";src:url("../assets/fonts/thmanyahserifdisplay-Light.otf") format("opentype");font-weight:300;}
+@font-face{font-family:"Thmanyah Serif Display";src:url("../assets/fonts/thmanyahserifdisplay-Regular.otf") format("opentype");font-weight:400;}
+@font-face{font-family:"Thmanyah Serif Display";src:url("../assets/fonts/thmanyahserifdisplay-Medium.otf") format("opentype");font-weight:500;}
+@font-face{font-family:"Thmanyah Serif Display";src:url("../assets/fonts/thmanyahserifdisplay-Black.otf") format("opentype");font-weight:900;}
+*{letter-spacing:0;box-sizing:border-box;}
+html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#f7f1e3;font-family:"Thmanyah Serif Display",serif;}
+.stage{position:absolute;width:1080px;height:1920px;background:linear-gradient(180deg,#faf5e9 0%,#f6efe0 55%,#f2e8d5 100%);}
+
+/* paper whisper over the whole stage (Openverse CC0, as in the hero frame) */
+.paperVeil{position:absolute;inset:0;background:url("../assets/texture-follow-paper.jpg") center/cover;opacity:0.05;z-index:1;}
+
+/* ---------- stage life: warm glows (reel-12 furniture) ---------- */
+.glowTR{position:absolute;width:860px;height:820px;top:-260px;right:-140px;background:radial-gradient(closest-side,rgba(233,196,148,0.55),rgba(233,196,148,0.12) 55%,transparent 72%);animation:glowBreath 7s ease-in-out infinite alternate;z-index:1;}
+.glowBL{position:absolute;width:760px;height:640px;bottom:-240px;left:-180px;background:radial-gradient(closest-side,rgba(230,190,140,0.30),transparent 68%);animation:glowDrift 11s ease-in-out infinite alternate;z-index:1;}
+@keyframes glowBreath{from{opacity:0.62;transform:scale(1)}to{opacity:1;transform:scale(1.06)}}
+@keyframes glowDrift{from{opacity:0.55;transform:translate(0,0)}to{opacity:0.9;transform:translate(42px,-26px)}}
+
+/* ---------- brand chip: pinned top-right in EVERY frame ---------- */
+.chip{position:absolute;top:84px;right:48px;width:160px;height:160px;background:#ffffff;border-radius:38px;box-shadow:0 12px 32px rgba(96,58,14,0.20),0 3px 8px rgba(96,58,14,0.10);display:flex;align-items:center;justify-content:center;z-index:40;}
+.chip img{width:118px;height:118px;display:block;}
+
+/* ---------- scene windows — tuned to the MEASURED master word map
+   (gates-follow-words.json, total 19.62):
+   S1 hero 0.00-2.42 · S2 shop 2.42-4.92 (كل يوم..بالمحلات)
+   S3 list 4.92-9.38 (بالدين..مكانها) · S4 sign 9.38-11.62 (تابعنا..بالتعليقات)
+   S5 question+brand 11.62-19.62 (أكتر غلطة.. مَتْجَرِي بِي أُو إِس) */
+.scene{position:absolute;inset:0;opacity:0;z-index:10;}
+@keyframes winS1{0%{opacity:1;transform:translateY(0)}92%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-36px)}}
+@keyframes winS2{0%{opacity:0;transform:translateY(40px)}7%{opacity:1;transform:translateY(0)}93%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-28px)}}
+@keyframes winS3{0%{opacity:0;transform:translateY(36px)}6%{opacity:1;transform:translateY(0)}94%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-24px)}}
+@keyframes winS4{0%{opacity:0;transform:translateY(30px)}8%{opacity:1;transform:translateY(0)}93%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-24px)}}
+@keyframes winS5{0%{opacity:0;transform:translateY(30px)}4%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}
+#s1{animation:winS1 2.42s linear 0s both;}
+#s2{animation:winS2 2.62s linear 2.30s both;}
+#s3{animation:winS3 4.58s linear 4.80s both;}
+#s4{animation:winS4 2.36s linear 9.26s both;}
+#s5{animation:winS5 8.12s linear 11.50s both;}
+
+.push{position:absolute;inset:0;}
+@keyframes pushA{from{transform:scale(1)}to{transform:scale(1.018)}}
+#s1 .push{animation:pushA 2.42s ease-out 0s both;}
+#s5 .push{animation:pushA 8.12s ease-out 11.50s both;}
+
+.acc{color:#b85a1a;}
+.w{display:inline-block;}
+
+/* ================= S1 — HERO: settles exactly onto the approved v2 frame =================
+   Geometry mirrors hero-frame-v2.png (PIL coords on the 1080x1920 stage). */
+.s1-head{position:absolute;top:252px;left:0;width:1080px;text-align:center;font-weight:900;font-size:180px;line-height:1.22;color:#382212;white-space:nowrap;}
+.s1-sub{position:absolute;top:532px;left:0;width:1080px;text-align:center;font-weight:900;font-size:100px;line-height:1.3;color:#382212;}
+.follow-card{position:absolute;left:140px;top:740px;width:800px;height:384px;background:#ffffff;border-radius:44px;box-shadow:0 30px 60px rgba(96,58,14,0.16),0 8px 20px rgba(96,58,14,0.08);overflow:hidden;}
+.follow-card .tex{position:absolute;inset:0;background:url("../assets/texture-follow-paper.jpg") center/cover;opacity:0.10;}
+.follow-card .warm{position:absolute;inset:0;background:rgba(255,240,214,0.13);}
+.fc-tile{position:absolute;right:42px;top:42px;width:150px;height:150px;border-radius:30px;background:#f7ecd8;display:flex;align-items:center;justify-content:center;}
+.fc-tile img{width:118px;height:118px;display:block;}
+.fc-name{position:absolute;right:224px;top:44px;font-weight:900;font-size:66px;color:#382212;direction:ltr;}
+.fc-handle{position:absolute;right:224px;top:128px;font-weight:500;font-size:45px;color:#96754e;direction:ltr;}
+.fc-btn{position:absolute;right:224px;top:246px;width:280px;height:100px;border-radius:50px;background:#b85a1a;color:#ffffff;font-weight:900;font-size:58px;display:flex;align-items:center;justify-content:center;}
+.bubble{position:absolute;background:#ffffff;border-radius:40px;box-shadow:0 20px 44px rgba(96,58,14,0.18),0 6px 14px rgba(96,58,14,0.08);}
+.bubble .tail{position:absolute;width:64px;height:34px;background:#ffffff;clip-path:polygon(0 100%,100% 100%,50% 0);}
+.bub1{left:96px;top:1160px;width:544px;height:142px;}
+.bub1 .tail{left:392px;top:-30px;}
+.bub1 .heart{position:absolute;left:429px;top:30px;width:86px;height:81px;}
+.bub1 .ctext{position:absolute;right:124px;top:42px;font-weight:900;font-size:47px;color:#382212;white-space:nowrap;}
+
+/* ================= S2 — isometric line-art shop ================= */
+.s2-kicker{position:absolute;top:238px;left:0;width:1080px;text-align:center;}
+.s2-kicker .kpill{display:inline-block;background:#382212;color:#fdf3df;border-radius:999px;padding:16px 46px;font-weight:900;font-size:56px;}
+.s2-head{position:absolute;top:360px;left:0;width:1080px;text-align:center;font-weight:900;font-size:118px;line-height:1.25;color:#382212;white-space:nowrap;}
+.s2-shop{position:absolute;left:90px;top:640px;width:900px;height:700px;}
+.s2-shop path,.s2-shop polygon,.s2-shop rect,.s2-shop circle,.s2-shop line{fill:none;stroke:#382212;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;}
+.s2-shop .thin{stroke-width:3.5;}
+.s2-shop .debtline{stroke:#b85a1a;stroke-width:7;}
+
+/* ================= S3 — the four list cards ================= */
+.listcard{position:absolute;left:140px;width:800px;height:150px;background:#fffefa;border-radius:36px;box-shadow:0 22px 46px rgba(96,58,14,0.16),0 6px 14px rgba(96,58,14,0.08);display:flex;align-items:center;}
+.listcard .ic{position:absolute;left:36px;width:92px;height:92px;}
+.listcard .ic path,.listcard .ic polygon,.listcard .ic rect,.listcard .ic circle,.listcard .ic line{fill:none;stroke:#382212;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;}
+.listcard .tx{position:absolute;right:52px;font-weight:900;font-size:84px;color:#382212;}
+#lc1{top:470px;} #lc2{top:650px;} #lc3{top:830px;} #lc4{top:1010px;}
+.s3-pay{position:absolute;top:1300px;left:0;width:1080px;text-align:center;font-weight:900;font-size:104px;color:#382212;white-space:nowrap;}
+
+/* ================= S4 — golden 3D sign insert + follow pill ================= */
+.s4-head{position:absolute;top:262px;left:0;width:1080px;text-align:center;font-weight:900;font-size:176px;line-height:1.2;color:#382212;}
+.signShadow{position:absolute;left:130px;top:1142px;width:600px;height:92px;border-radius:50%;background:radial-gradient(closest-side,rgba(84,50,12,0.34),rgba(84,50,12,0.10) 60%,transparent 78%);filter:blur(6px);z-index:11;}
+#signSprite{position:absolute;left:110px;top:590px;width:640px;height:640px;background-image:url("sign-sprite.webp");background-repeat:no-repeat;background-size:5760px 9600px;background-position:0 0;z-index:12;}
+.s4-pill{position:absolute;left:776px;top:806px;width:252px;height:100px;border-radius:50px;background:#b85a1a;color:#ffffff;font-weight:900;font-size:54px;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 38px rgba(150,70,10,0.35);z-index:13;}
+.s4-strip{position:absolute;top:1360px;left:0;width:1080px;text-align:center;}
+.s4-strip .in{display:inline-block;background:#ffffff;border-radius:999px;padding:22px 54px;font-weight:900;font-size:58px;color:#382212;box-shadow:0 16px 36px rgba(96,58,14,0.14);}
+
+/* ============ S5 — comment question + series line + brand close (one beat) ============ */
+.s5-q{position:absolute;top:252px;left:0;width:1080px;text-align:center;font-weight:900;font-size:124px;line-height:1.3;color:#382212;}
+.bub2{left:150px;top:660px;width:780px;height:190px;border-radius:48px;}
+.bub2 .tail{left:352px;top:-32px;}
+.bub2 .heart{position:absolute;left:596px;top:42px;width:110px;height:104px;}
+.bub2 .ctext{position:absolute;right:196px;top:62px;font-weight:900;font-size:56px;color:#382212;white-space:nowrap;}
+.s5-series{position:absolute;top:952px;left:0;width:1080px;text-align:center;font-weight:500;font-size:62px;color:#604026;}
+.s5-chip{display:inline-block;background:#382212;color:#fdf3df;border-radius:999px;padding:14px 42px;font-weight:900;font-size:60px;margin-right:14px;}
+.s5-brand{position:absolute;top:1150px;left:0;width:1080px;text-align:center;}
+.s5-brand .bname{font-weight:900;font-size:148px;line-height:1.2;color:#382212;}
+.s5-letters{margin-top:26px;display:flex;justify-content:center;gap:26px;direction:ltr;}
+.lchip{width:158px;height:150px;background:#ffffff;border-radius:36px;box-shadow:0 18px 38px rgba(96,58,14,0.16);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:82px;color:#b85a1a;}
+</style>
+</head>
+<body>
+<div class="stage" data-composition-id="followreel" data-duration="19.62" data-fps="60" data-width="1080" data-height="1920">
+  <div class="glowTR"></div>
+  <div class="glowBL"></div>
+  <div class="paperVeil"></div>
+
+  <!-- S1 · HERO 0.00–2.42 — the approved v2 frame, animated in -->
+  <div class="scene" id="s1">
+    <div class="push">
+      <div class="s1-head"><span class="w" id="h1a">عِنْدَك</span> <span class="w acc" id="h1b">مَحَلّ؟</span></div>
+      <div class="s1-sub" id="s1sub">هَالصَّفْحَة إِلَك</div>
+      <div class="follow-card" id="fcard">
+        <div class="tex"></div><div class="warm"></div>
+        <div class="fc-tile"><img src="../assets/storepos-icon.png" alt=""></div>
+        <div class="fc-name">Matjari POS</div>
+        <div class="fc-handle">@matjari.p0s</div>
+        <div class="fc-btn" id="fcbtn">مُتَابَعَة</div>
+      </div>
+      <div class="bubble bub1" id="bub1">
+        <div class="tail"></div>
+        <img class="heart" src="../assets/heart3d.png" alt="">
+        <div class="ctext">الدين أكتر شي بيوجعني</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2 · EVERY-DAY MISTAKE 2.42–4.92 — isometric line-art shop -->
+  <div class="scene" id="s2">
+    <div class="push">
+      <div class="s2-kicker"><span class="kpill" id="s2pill">كُلّ يَوْم</span></div>
+      <div class="s2-head"><span class="w acc" id="s2w1">غَلْطَة</span> <span class="w" id="s2w2">بِتْصِير</span> <span class="w" id="s2w3">بِالمَحَلَّات</span></div>
+      <svg class="s2-shop" id="shopSvg" viewBox="0 0 900 700">
+        <!-- shelf unit (back-left) -->
+        <polygon class="dr" points="110,420 110,150 400,110 400,380"/>
+        <line class="dr thin" x1="110" y1="238" x2="400" y2="198"/>
+        <line class="dr thin" x1="110" y1="322" x2="400" y2="282"/>
+        <rect class="dr" x="150" y="168" width="34" height="58" rx="8"/>
+        <rect class="dr" x="215" y="160" width="34" height="58" rx="8"/>
+        <rect class="dr" x="285" y="152" width="34" height="58" rx="8"/>
+        <rect class="dr" x="160" y="256" width="34" height="56" rx="8"/>
+        <rect class="dr" x="300" y="238" width="34" height="56" rx="8"/>
+        <!-- counter: front + top + side -->
+        <polygon class="dr" points="180,600 180,470 560,470 560,600"/>
+        <polygon class="dr" points="180,470 260,398 640,398 560,470"/>
+        <polygon class="dr" points="560,470 640,398 640,528 560,600"/>
+        <line class="dr thin" x1="180" y1="520" x2="560" y2="520"/>
+        <!-- open debt ledger on the counter top -->
+        <polygon class="dr" points="305,438 425,414 425,478 305,502"/>
+        <polygon class="dr" points="425,414 548,438 548,502 425,478"/>
+        <line class="dr thin" x1="330" y1="446" x2="402" y2="432"/>
+        <line class="dr thin" x1="330" y1="464" x2="402" y2="450"/>
+        <line class="dr thin" x1="450" y1="432" x2="524" y2="446"/>
+        <line class="dr debtline" x1="450" y1="450" x2="524" y2="464"/>
+        <line class="dr thin" x1="450" y1="468" x2="500" y2="478"/>
+        <!-- one coin beside the ledger -->
+        <circle class="dr" cx="618" cy="486" r="17"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- S3 · THE LIST 4.92–9.38 — four staggered cards + payoff -->
+  <div class="scene" id="s3">
+    <div class="push">
+      <div class="listcard" id="lc1">
+        <svg class="ic" viewBox="0 0 92 92"><rect x="18" y="12" width="56" height="68" rx="7"/><line x1="30" y1="30" x2="62" y2="30"/><line x1="30" y1="46" x2="62" y2="46"/><line x1="30" y1="62" x2="50" y2="62"/></svg>
+        <div class="tx">بِالدَّيْن</div>
+      </div>
+      <div class="listcard" id="lc2">
+        <svg class="ic" viewBox="0 0 92 92"><circle cx="38" cy="38" r="24"/><circle cx="60" cy="58" r="20"/></svg>
+        <div class="tx">بِالبَاقِي</div>
+      </div>
+      <div class="listcard" id="lc3">
+        <svg class="ic" viewBox="0 0 92 92"><polygon points="46,14 78,30 78,64 46,80 14,64 14,30"/><line x1="14" y1="30" x2="46" y2="46"/><line x1="78" y1="30" x2="46" y2="46"/><line x1="46" y1="46" x2="46" y2="80"/></svg>
+        <div class="tx">بِالمَخْزُون</div>
+      </div>
+      <div class="listcard" id="lc4">
+        <svg class="ic" viewBox="0 0 92 92"><polygon points="16,16 52,16 76,40 44,72 16,44"/><circle cx="30" cy="30" r="6"/></svg>
+        <div class="tx">وَبِالأَسْعَار</div>
+      </div>
+      <div class="s3-pay"><span class="w" id="pay1">وَشُو</span> <span class="w acc" id="pay2">الصَّحّ</span> <span class="w" id="pay3">مَكَانَهَا؟</span></div>
+    </div>
+  </div>
+
+  <!-- S4 · FOLLOW 9.38–11.62 — golden 3D sign (sprite from Actions) + pill -->
+  <div class="scene" id="s4">
+    <div class="push">
+      <div class="s4-head"><span class="w" id="s4w">تَابِعْنَا</span></div>
+      <div class="signShadow"></div>
+      <div id="signSprite"></div>
+      <div class="s4-pill" id="s4pill">مُتَابَعَة</div>
+      <div class="s4-strip"><span class="in" id="s4strip">وَاكْتُب لَنَا بِالتَّعْلِيقَات</span></div>
+    </div>
+  </div>
+
+  <!-- S5 · QUESTION + BRAND CLOSE 11.62–19.62 — inside the content beat -->
+  <div class="scene" id="s5">
+    <div class="push">
+      <div class="s5-q">
+        <div><span class="w acc" id="q1">أَكْتَر</span> <span class="w" id="q2">غَلْطَة</span></div>
+        <div><span class="w" id="q3">بِتْوَجّعَك</span> <span class="w" id="q4">بِمَحَلَّك؟</span></div>
+      </div>
+      <div class="bubble bub2" id="bub2">
+        <div class="tail"></div>
+        <img class="heart" src="../assets/heart3d.png" alt="">
+        <div class="ctext">الدين أكتر شي بيوجعني</div>
+      </div>
+      <div class="s5-series"><span id="s5ser">وَمْنِعَالْجَهَا سَوَا بِسِلْسِلَة</span> <span class="s5-chip" id="s5chip">أَخْطَاء المَحَلَّات</span></div>
+      <div class="s5-brand">
+        <div class="bname"><span class="w" id="bname">مَتْجَرِي</span></div>
+        <div class="s5-letters">
+          <div class="lchip" id="bl1">بي</div>
+          <div class="lchip" id="bl2">أو</div>
+          <div class="lchip" id="bl3">إس</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chip"><img src="../assets/storepos-icon.png" alt=""></div>
+</div>
+<script src="../assets/gsap.min.js"></scr
+...[truncated 2089 chars]
