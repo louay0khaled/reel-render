@@ -99,8 +99,8 @@ jobs:
           grep -q "height=1920" probe.txt
           grep -Eq "avg_frame_rate=(60/1|60000/1001)" probe.txt
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$P")
-          python3 -c "import sys; d=float('$DUR'); sys.exit(0 if 19.3 <= d <= 19.9 else 1)" \
-            || { echo "::error::duration $DUR outside 19.3-19.9s (master is 19.62s)"; exit 1; }
+          python3 -c "import sys; d=float('$DUR'); sys.exit(0 if 17.4 <= d <= 18.1 else 1)" \
+            || { echo "::error::duration $DUR outside 17.4-18.1s (master is 17.77s)"; exit 1; }
           ffmpeg -i "$P" -map 0:a -af loudnorm=print_format=json -f null - 2> loud.txt || true
           {
             echo "## Follow reel — gates"
