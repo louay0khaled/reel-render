@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <title>Follow HF v2 — دعوة المتابعة (فريم اللجنة المعتمد + صوت take v3)</title>
 <style>
-@font-face{font-family:"Thmanyah Serif Display";src:url("../assets/fonts/thmanyahserifdisplay-Light.otf") format("opentype");font-weight:300;}
-@font-face{font-family:"Thmanyah Serif Display";src:url("../assets/fonts/thmanyahserifdisplay-Regular.otf") format("opentype");font-weight:400;}
-@font-face{font-family:"Thmanyah Serif Display";src:url("../assets/fonts/thmanyahserifdisplay-Medium.otf") format("opentype");font-weight:500;}
-@font-face{font-family:"Thmanyah Serif Display";src:url("../assets/fonts/thmanyahserifdisplay-Black.otf") format("opentype");font-weight:900;}
+@font-face{font-family:"Thmanyah Serif Display";src:url("assets/fonts/thmanyahserifdisplay-Light.otf") format("opentype");font-weight:300;}
+@font-face{font-family:"Thmanyah Serif Display";src:url("assets/fonts/thmanyahserifdisplay-Regular.otf") format("opentype");font-weight:400;}
+@font-face{font-family:"Thmanyah Serif Display";src:url("assets/fonts/thmanyahserifdisplay-Medium.otf") format("opentype");font-weight:500;}
+@font-face{font-family:"Thmanyah Serif Display";src:url("assets/fonts/thmanyahserifdisplay-Black.otf") format("opentype");font-weight:900;}
 *{letter-spacing:0;box-sizing:border-box;}
 html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#f7f1e3;font-family:"Thmanyah Serif Display",serif;}
 .stage{position:absolute;width:1080px;height:1920px;background:linear-gradient(180deg,#faf5e9 0%,#f6efe0 55%,#f2e8d5 100%);}
-.paperVeil{position:absolute;inset:0;background:url("../assets/texture-follow-paper.jpg") center/cover;opacity:0.05;z-index:1;}
+.paperVeil{position:absolute;inset:0;background:url("assets/texture-follow-paper.jpg") center/cover;opacity:0.05;z-index:1;}
 .glowTR{position:absolute;width:860px;height:820px;top:-260px;right:-140px;background:radial-gradient(closest-side,rgba(233,196,148,0.55),rgba(233,196,148,0.12) 55%,transparent 72%);animation:glowBreath 7s ease-in-out infinite alternate;z-index:1;}
 .glowBL{position:absolute;width:760px;height:640px;bottom:-240px;left:-180px;background:radial-gradient(closest-side,rgba(230,190,140,0.30),transparent 68%);animation:glowDrift 11s ease-in-out infinite alternate;z-index:1;}
 @keyframes glowBreath{from{opacity:0.62;transform:scale(1)}to{opacity:1;transform:scale(1.06)}}
@@ -57,9 +57,11 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
 .s2-kicker{position:absolute;top:238px;left:0;width:1080px;text-align:center;}
 .s2-kicker .kpill{display:inline-block;background:#382212;color:#fdf3df;border-radius:999px;padding:16px 46px;font-weight:900;font-size:56px;}
 .s2-head{position:absolute;top:360px;left:0;width:1080px;text-align:center;font-weight:900;font-size:118px;line-height:1.25;color:#382212;white-space:nowrap;}
-.s2-shop{position:absolute;left:90px;top:640px;width:900px;height:700px;}
+.s2-shop{position:absolute;left:90px;top:520px;width:900px;height:900px;}
 .s2-shop path,.s2-shop polygon,.s2-shop rect,.s2-shop circle,.s2-shop line{fill:none;stroke:#382212;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;}
 .s2-shop .thin{stroke-width:3.5;}
+.s2-shop .wall{stroke:#c9b18a;stroke-width:3;}
+.s2-shop .floor{stroke:#382212;stroke-width:5;}
 .s2-shop .debtline{stroke:#b85a1a;stroke-width:7;}
 
 /* ================= S3 — the four list cards ================= */
@@ -99,6 +101,7 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
   <div class="glowTR"></div>
   <div class="glowBL"></div>
   <div class="paperVeil"></div>
+  <audio id="follow-audio" src="follow-master.wav" data-start="0" data-duration="17.77" data-track-index="0" data-volume="1"></audio>
 
   <!-- S1 · HERO 0.00–2.60 — panel-adopted v4 frame in layers, A28 choreography -->
   <div class="scene" id="s1">
@@ -123,27 +126,38 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
     <div class="push">
       <div class="s2-kicker"><span class="kpill" id="s2pill">كُلّ يَوْم</span></div>
       <div class="s2-head"><span class="w acc" id="s2w1">غَلْطَة</span> <span class="w" id="s2w2">بِتْصِير</span> <span class="w" id="s2w3">بِالمَحَلَّات</span></div>
-      <svg class="s2-shop" id="shopSvg" viewBox="0 0 900 700">
-        <polygon class="dr" points="110,420 110,150 400,110 400,380"/>
-        <line class="dr thin" x1="110" y1="238" x2="400" y2="198"/>
-        <line class="dr thin" x1="110" y1="322" x2="400" y2="282"/>
-        <rect class="dr" x="150" y="168" width="34" height="58" rx="8"/>
-        <rect class="dr" x="215" y="160" width="34" height="58" rx="8"/>
-        <rect class="dr" x="285" y="152" width="34" height="58" rx="8"/>
-        <rect class="dr" x="160" y="256" width="34" height="56" rx="8"/>
-        <rect class="dr" x="300" y="238" width="34" height="56" rx="8"/>
-        <polygon class="dr" points="180,600 180,470 560,470 560,600"/>
-        <polygon class="dr" points="180,470 260,398 640,398 560,470"/>
-        <polygon class="dr" points="560,470 640,398 640,528 560,600"/>
-        <line class="dr thin" x1="180" y1="520" x2="560" y2="520"/>
-        <polygon class="dr" points="305,438 425,414 425,478 305,502"/>
-        <polygon class="dr" points="425,414 548,438 548,502 425,478"/>
-        <line class="dr thin" x1="330" y1="446" x2="402" y2="432"/>
-        <line class="dr thin" x1="330" y1="464" x2="402" y2="450"/>
-        <line class="dr thin" x1="450" y1="432" x2="524" y2="446"/>
-        <line class="dr debtline" x1="450" y1="450" x2="524" y2="464"/>
-        <line class="dr thin" x1="450" y1="468" x2="500" y2="478"/>
-        <circle class="dr" cx="618" cy="486" r="17"/>
+      <svg class="s2-shop" id="shopSvg" viewBox="0 0 900 900">
+        <!-- grounded shop: wall + floor anchor the shelf and the counter -->
+        <line class="dr thin wall" x1="80" y1="40" x2="80" y2="800"/>
+        <line class="dr thin wall" x1="820" y1="40" x2="820" y2="800"/>
+        <line class="dr floor" x1="40" y1="800" x2="860" y2="800"/>
+        <ellipse class="sh" cx="450" cy="818" rx="270" ry="16" fill="rgba(84,50,12,0.14)"/>
+        <!-- shelf unit, mounted on the wall, standing on the counter's left -->
+        <polygon class="dr" points="120,740 120,160 480,120 480,700"/>
+        <line class="dr thin" x1="120" y1="300" x2="480" y2="260"/>
+        <line class="dr thin" x1="120" y1="440" x2="480" y2="400"/>
+        <line class="dr thin" x1="120" y1="580" x2="480" y2="540"/>
+        <rect class="dr" x="160" y="190" width="36" height="60" rx="8"/>
+        <rect class="dr" x="230" y="182" width="36" height="60" rx="8"/>
+        <rect class="dr" x="300" y="174" width="36" height="60" rx="8"/>
+        <rect class="dr" x="170" y="330" width="36" height="58" rx="8"/>
+        <rect class="dr" x="310" y="312" width="36" height="58" rx="8"/>
+        <rect class="dr" x="180" y="470" width="36" height="58" rx="8"/>
+        <!-- counter: front + top + side, sitting ON the floor line -->
+        <polygon class="dr" points="200,800 200,600 640,600 640,800"/>
+        <polygon class="dr" points="200,600 280,520 720,520 640,600"/>
+        <polygon class="dr" points="640,600 720,520 720,720 640,800"/>
+        <line class="dr thin" x1="200" y1="700" x2="640" y2="700"/>
+        <!-- open debt ledger on the counter top -->
+        <polygon class="dr" points="330,575 430,552 430,600 330,623"/>
+        <polygon class="dr" points="430,552 540,575 540,623 430,600"/>
+        <line class="dr thin" x1="352" y1="583" x2="408" y2="572"/>
+        <line class="dr thin" x1="352" y1="598" x2="408" y2="587"/>
+        <line class="dr thin" x1="452" y1="572" x2="516" y2="583"/>
+        <line class="dr debtline" x1="452" y1="587" x2="516" y2="598"/>
+        <line class="dr thin" x1="452" y1="602" x2="500" y2="610"/>
+        <!-- one coin beside the ledger -->
+        <circle class="dr" cx="690" cy="548" r="18"/>
       </svg>
     </div>
   </div>
@@ -191,7 +205,7 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
       </div>
       <div class="bubble bub2" id="bub2">
         <div class="tail"></div>
-        <img class="heart" src="../assets/heart-coral.png" alt="">
+        <img class="heart" src="assets/heart-coral.png" alt="">
         <div class="ctext">الدين أكتر شي بيوجعني</div>
       </div>
       <div class="s5-series"><span id="s5ser">وَمْنِعَالْجَهَا سَوَا بِسِلْسِلَة</span> <span class="s5-chip" id="s5chip">أَخْطَاء المَحَلَّات</span></div>
@@ -206,11 +220,16 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
     </div>
   </div>
 
-  <div class="chip"><img src="../assets/storepos-icon.png" alt=""></div>
+  <div class="chip"><img src="assets/storepos-icon.png" alt=""></div>
 </div>
-<script src="../assets/gsap.min.js"></script>
+<script src="assets/gsap.min.js"></script>
 <script>
 const tl = gsap.timeline({defaults:{ease:"power3.out"}});
+/* HyperFrames discovers GSAP timelines ONLY via window.__timelines —
+   without this registration the timeline does not play during render
+   (lint: gsap_timeline_not_registered; v2 run #12 shipped with S3/S5 empty). */
+window.__timelines = window.__timelines || {};
+window.__timelines["followreel"] = tl;
 /* ---- S1 (A28): locked stage+chip; headline flies from frame 1 (blur 2-3 frames
    on the headline only); subline fades without blur; card in 3 layers
    (shell -> identity -> pill pop); bubble scale-pops from its tail, never rises.
@@ -230,6 +249,7 @@ tl.fromTo("#s2pill",{scale:0.6,opacity:0},{scale:1,opacity:1,duration:0.35,ease:
 tl.fromTo("#s2w1",{y:34,opacity:0},{y:0,opacity:1,duration:0.34},2.60);
 tl.fromTo("#s2w2",{y:34,opacity:0},{y:0,opacity:1,duration:0.34},2.76);
 tl.fromTo("#s2w3",{y:34,opacity:0},{y:0,opacity:1,duration:0.34},2.92);
+tl.fromTo("#shopSvg .sh",{opacity:0},{opacity:1,duration:0.5},3.02);
 document.querySelectorAll("#shopSvg .dr").forEach(function(el,i){
   const len = el.getTotalLength();
   el.style.strokeDasharray = len;
