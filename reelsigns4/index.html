@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Signs ep4 — ممنوع المفاصلة (سلسلة لافتات المحلات ٤)</title>
+<style>
+@font-face{font-family:"Thmanyah Serif Display";src:url("assets/fonts/thmanyahserifdisplay-Light.otf") format("opentype");font-weight:300;}
+@font-face{font-family:"Thmanyah Serif Display";src:url("assets/fonts/thmanyahserifdisplay-Regular.otf") format("opentype");font-weight:400;}
+@font-face{font-family:"Thmanyah Serif Display";src:url("assets/fonts/thmanyahserifdisplay-Medium.otf") format("opentype");font-weight:500;}
+@font-face{font-family:"Thmanyah Serif Display";src:url("assets/fonts/thmanyahserifdisplay-Black.otf") format("opentype");font-weight:900;}
+*{letter-spacing:0;box-sizing:border-box;}
+html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#f7f1e3;font-family:"Thmanyah Serif Display",serif;}
+.stage{position:absolute;width:1080px;height:1920px;background:linear-gradient(180deg,#faf3e1 0%,#f3e7cd 100%);}
+.bglayer{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block;z-index:0;}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block;}
+
+/* brand chip — geometry identical to the chip baked into the S1/S2 layers
+   (hero frame: [846,52,1014,200], icon 142px at +13,+3); faded in during the
+   S2->S3 crossfade so the two never ghost and the chip never leaves a frame */
+.chip{position:absolute;top:52px;right:66px;width:168px;height:148px;background:#fffdf8;border-radius:36px;box-shadow:0 12px 30px rgba(74,44,16,0.18),0 3px 8px rgba(74,44,16,0.10);z-index:40;opacity:0;animation:chipIn 0.01s linear 8.02s both;}
+.chip img{position:absolute;left:13px;top:3px;width:142px;height:142px;display:block;}
+@keyframes chipIn{from{opacity:0}to{opacity:1}}
+
+/* ---------- scene windows — RETIMED to the PAUSE-TIGHTENED take v2 word map
+   (gates-ep4-v2-trim.json, 40 words, speech 0.00–18.54, master 18.714;
+   pauses trimmed only — voice performance untouched — to meet the 20s law;
+   every beat keeps its original offset from its anchor word):
+   hero group spans S1+S2, fades 7.90–8.16 (brand word at 8.08) ·
+   S3 solution 8.16–15.64 · S4 CTA fades in 15.64–15.90, held to 18.714
+   (percentages of 18.714s: 7.90=42.2% 8.16=43.6% 15.64=83.6% 15.90=85.0%)
+   The hero sign group is ONE persistent group spanning S1+S2 (the sign stays
+   on screen while its consequence is narrated) — this also keeps every layer
+   <img> unique in the document (no duplicate media discovery). */
+.scene{position:absolute;inset:0;opacity:0;z-index:10;animation-duration:18.71s;animation-timing-function:linear;animation-fill-mode:both;}
+.herogroup{position:absolute;inset:0;z-index:10;animation:winHero 18.71s linear both;}
+.s3{animation-name:winS3;}
+.s4{animation-name:winS4;}
+@keyframes winHero{0%{opacity:1;transform:translateY(0)}42.2%{opacity:1;transform:translateY(0)}43.6%{opacity:0;transform:translateY(-30px)}100%{opacity:0;transform:translateY(-30px)}}
+@keyframes winS3{0%{opacity:0;transform:translateY(34px)}42.2%{opacity:0;transform:translateY(34px)}43.6%{opacity:1;transform:translateY(0)}83.6%{opacity:1;transform:translateY(0)}85.0%{opacity:0;transform:translateY(-30px)}100%{opacity:0;transform:translateY(-30px)}}
+@keyframes winS4{0%{opacity:0}83.6%{opacity:0}85.0%{opacity:1}100%{opacity:1}}
+.cam{position:absolute;inset:0;transform-origin:540px 800px;}
+
+/* ---------- S2 unknown-outcome pills ---------- */
+.lostwrap{position:absolute;top:1400px;width:400px;height:118px;opacity:0;}
+#wrap1{right:110px;}
+#wrap2{left:110px;}
+.lostpill{width:400px;height:118px;background:#fffdf8;border-radius:59px;box-shadow:0 18px 40px rgba(74,44,10,0.20),0 4px 10px rgba(74,44,10,0.10);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:62px;color:#382212;}
+.xbadge{position:absolute;width:76px;height:76px;top:-26px;transform:scale(0);filter:drop-shadow(0 8px 16px rgba(120,50,10,0.35));}
+#xb1{right:-26px;}
+#xb2{left:-26px;}
+
+/* ---------- S3 solution ---------- */
+.s3-brandline{position:absolute;top:196px;left:0;width:1080px;text-align:center;font-weight:500;font-size:64px;color:#8a6a44;opacity:0;}
+.s3-head{position:absolute;top:292px;left:0;width:1080px;text-align:center;font-weight:900;font-size:102px;line-height:1.25;color:#382212;white-space:nowrap;opacity:0;}
+.phone{position:absolute;left:330px;top:520px;width:420px;height:864px;background:#2a1a0c;border-radius:56px;box-shadow:0 34px 80px rgba(74,44,20,0.28),0 8px 22px rgba(74,44,20,0.18);padding:14px;opacity:0;}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:44px;display:block;}
+.notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:110px;height:22px;background:#2a1a0c;border-radius:11px;z-index:2;}
+.tapring{position:absolute;left:540px;top:890px;width:120px;height:120px;border:6px solid #b85a1a;border-radius:50%;opacity:0;z-index:5;}
+.rescard{position:absolute;width:356px;background:#fffdf8;border-radius:32px;box-shadow:0 24px 54px rgba(74,44,10,0.22),0 5px 12px rgba(74,44,10,0.10);padding:26px 30px;opacity:0;z-index:6;}
+#cardA{left:36px;top:1150px;}
+#cardB{right:36px;top:1150px;}
+.rc-t{font-weight:500;font-size:50px;color:#8a6a44;}
+.rc-prod{margin-top:4px;font-weight:900;font-size:54px;color:#382212;}
+.rc-ghosts{margin-top:10px;display:flex;gap:16px;font-weight:500;font-size:44px;color:#a08b6d;}
+.rc-ghosts span{text-decoration:line-through;}
+.rc-final{margin-top:8px;font-weight:900;font-size:68px;line-height:1.2;color:#382212;white-space:nowrap;opacity:0;}
+.rc-final small{font-size:44px;font-weight:500;color:#6b4423;}
+.rc-big{margin-top:8px;font-weight:900;font-size:68px;line-height:1.2;color:#382212;white-space:nowrap;}
+.rc-big small{font-size:44px;font-weight:500;color:#6b4423;}
+.rc-sub{margin-top:6px;font-weight:500;font-size:42px;color:#6b4423;}
+.okbadge{position:absolute;width:76px;height:76px;top:-26px;left:-26px;transform:scale(0);filter:drop-shadow(0 8px 16px rgba(120,50,10,0.35));}
+
+/* ---------- S4 closing card (reel-12 grammar, million/excel pattern) ---------- */
+.cta-card{position:absolute;left:70px;top:565px;width:940px;height:670px;background:linear-gradient(180deg,#251605,#1d1003);border-radius:26px;box-shadow:0 34px 90px rgba(74,44,10,0.35),0 10px 26px rgba(74,44,10,0.20);display:flex;flex-direction:column;align-items:center;padding-top:38px;opacity:0;}
+.cta-dash{width:110px;height:6px;border-radius:3px;background:#cf8438;}
+.cta-chip{margin-top:16px;width:118px;height:118px;background:#fdfbf6;border-radius:28px;display:flex;align-items:center;justify-content:center;}
+.cta-chip img{width:76px;height:76px;display:block;}
+.cta-brand{margin-top:22px;font-weight:900;font-size:84px;line-height:1.2;color:#f3e9d2;}
+.cta-try{font-weight:900;font-size:90px;line-height:1.25;color:#f3e9d2;}
+.cta-url{margin-top:12px;font-weight:500;font-size:57px;line-height:1.3;color:#dcc48f;}
+.cta-pill{margin-top:28px;background:#a34d21;border-radius:999px;padding:24px 52px;font-weight:900;font-size:62px;line-height:1.15;color:#fdf3df;}
+.cta-in{opacity:0;}
+</style>
+</head>
+<body>
+<div class="stage" data-composition-id="signs4" data-duration="18.71" data-fps="60" data-width="1080" data-height="1920">
+  <img class="bglayer" src="assets/l-bg.png" alt="">
+  <img class="bglayer" src="assets/l-band.png" alt="">
+  <audio id="signs4-audio" src="signs4-master.wav" data-start="0" data-duration="18.71" data-track-index="0" data-volume="1"></audio>
+
+  <!-- S1 · HOOK — sign in motion from frame 1, settles into the hero frame.
+       S2 · PAIN — the same hero group holds until 7.90; subline, then the two
+       unknown outcomes «ربحت؟ / خسرت؟» get crossed out one by one -->
+  <div class="herogroup">
+    <div class="cam" id="cam1">
+      <img class="layer" src="assets/l-chip.png" alt="">
+      <img class="layer" id="ly-kick" src="assets/l-kicker.png" alt="">
+      <img class="layer" id="ly-head" src="assets/l-headline.png" alt="">
+      <img class="layer" id="ly-board" src="assets/l-board.png" alt="">
+      <img class="layer" id="ly-sub" src="assets/l-subline.png" alt="">
+      <div class="lostwrap" id="wrap1">
+        <div class="lostpill" id="pill1">رَبِحْت؟</div>
+        <svg class="xbadge" id="xb1" viewBox="0 0 76 76"><circle cx="38" cy="38" r="36" fill="#b85a1a"/><path d="M26 26 L50 50 M50 26 L26 50" stroke="#fff7ea" stroke-width="8" stroke-linecap="round"/></svg>
+      </div>
+      <div class="lostwrap" id="wrap2">
+        <div class="lostpill" id="pill2">خَسِرْت؟</div>
+        <svg class="xbadge" id="xb2" viewBox="0 0 76 76"><circle cx="38" cy="38" r="36" fill="#b85a1a"/><path d="M26 26 L50 50 M50 26 L26 50" stroke="#fff7ea" stroke-width="8" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3 · SOLUTION 8.16–15.64 — one clear unified price on every product,
+       and prices update themselves with the dollar rate -->
+  <div class="scene s3">
+    <div class="s3-brandline" id="s3brand">بِمَتْجَرِي بِي أُو إِس</div>
+    <div class="s3-head" id="s3head">السِّعْر وَاضِح وَمَوَحَّد</div>
+    <div class="phone" id="phone">
+      <img src="assets/pos-shot.jpg" alt="">
+      <div class="notch"></div>
+    </div>
+    <div class="tapring" id="ring1"></div>
+    <div class="tapring" id="ring2"></div>
+    <div class="rescard" id="cardA">
+      <div class="rc-t">بِطَاقَة السِّعْر</div>
+      <div class="rc-prod">سُكَّر 1 كغ</div>
+      <div class="rc-ghosts" id="ghosts"><span dir="ltr">15,000؟</span><span dir="ltr">14,000؟</span></div>
+      <div class="rc-final" id="finalPrice"><span dir="ltr">14,725</span> <small>ل.س</small></div>
+    </div>
+    <div class="rescard" id="cardB">
+      <div class="rc-t">تَحْدِيث الدُّولَار</div>
+      <div class="rc-big"><span dir="ltr">14,725</span> <small>ل.س</small></div>
+      <div class="rc-sub">الأَسْعَار بِتِتْحَدَّث لَحَالَهَا</div>
+      <svg class="okbadge" id="okb" viewBox="0 0 76 76"><circle cx="38" cy="38" r="36" fill="#b85a1a"/><path d="M24 39 L34 49 L53 28" stroke="#fff7ea" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    </div>
+  </div>
+
+  <!-- S4 · CTA 15.90–18.71 — closing card rides the payoff, held to the final frame -->
+  <div class="scene s4">
+    <div class="cta-card" id="ctacard">
+      <div class="cta-dash cta-in"></div>
+      <div class="cta-chip cta-in"><img src="assets/icon-cta.png" alt=""></div>
+      <div class="cta-brand cta-in">متجري POS</div>
+      <div class="cta-try cta-in">جرّبه مجانًا 3 أيام</div>
+      <div class="cta-url cta-in" dir="ltr">louay0khaled.github.io/storepos</div>
+      <div class="cta-pill cta-in">واتساب <span dir="ltr">0992705838</span></div>
+    </div>
+  </div>
+
+  <div class="chip"><img src="assets/storepos-icon.png" alt=""></div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script>
+const tl = gsap.timeline({defaults:{ease:"power3.out"}});
+/* HyperFrames discovers GSAP timelines ONLY via window.__timelines —
+   registering is NOT optional (lint: gsap_timeline_not_registered;
+   an unregistered timeline renders EMPTY scenes in capture). */
+window.__timelines = window.__timelines || {};
+window.__timelines["signs4"] = tl;
+
+/* S1 — hook: kicker, headline (blur->sharp settle), sign board rises; slow push-in */
+tl.fromTo("#ly-kick",{y:26,opacity:0,filter:"blur(6px)"},{y:0,opacity:1,filter:"blur(0px)",duration:.5},0.05);
+tl.fromTo("#ly-head",{y:36,opacity:0,scale:.94,filter:"blur(8px)"},{y:0,opacity:1,scale:1,filter:"blur(0px)",duration:.65},0.12);
+tl.fromTo("#ly-board",{y:80,opacity:0,scale:.96},{y:0,opacity:1,scale:1,duration:.8},0.38);
+tl.to("#cam1",{scale:1.03,duration:2.9,ease:"none"},0);
+
+/* S2 — pain: subline in at «بتتعب كل النهار», out as the unknown outcomes land;
+   «ربحت؟» / «خسرت؟» grey out one by one on their spoken words */
+tl.fromTo("#ly-sub",{y:30,opacity:0,filter:"blur(5px)"},{y:0,opacity:1,filter:"blur(0px)",duration:.5},2.26);
+tl.to("#ly-sub",{y:-22,opacity:0,duration:.35,ease:"power2.in"},6.19);
+tl.fromTo(".lostwrap",{y:38,opacity:0},{y:0,opacity:1,duration:.45,stagger:.12},6.32);
+tl.to("#pill1",{filter:"grayscale(0.9) brightness(0.97)",opacity:.5,duration:.4,ease:"power2.out"},7.06);
+tl.fromTo("#xb1",{scale:0},{scale:1,duration:.4,ease:"back.out(2.2)"},7.06);
+tl.to("#pill2",{filter:"grayscale(0.9) brightness(0.97)",opacity:.5,duration:.4,ease:"power2.out"},7.56);
+tl.fromTo("#xb2",{scale:0},{scale:1,duration:.4,ease:"back.out(2.2)"},7.56);
+
+/* S3 — solution: brand line, headline, phone rises, tap rings on «على كل بضاعة»,
+   price-label card: two haggled ghost prices die and ONE unified price settles;
+   dollar card: the rate lands and the prices update themselves + check */
+tl.fromTo("#s3brand",{y:24,opacity:0},{y:0,opacity:1,duration:.45},7.98);
+tl.fromTo("#s3head",{y:34,opacity:0,filter:"blur(6px)"},{y:0,opacity:1,filter:"blur(0px)",duration:.55},9.14);
+tl.fromTo("#phone",{y:130,opacity:0},{y:0,opacity:1,duration:.65},9.69);
+tl.fromTo("#ring1",{scale:.25,opacity:.9},{scale:1.5,opacity:0,duration:.7,ease:"power2.out",immediateRender:false},11.94);
+tl.fromTo("#ring2",{scale:.25,opacity:.7},{scale:1.9,opacity:0,duration:.8,ease:"power2.out",immediateRender:false},12.10);
+tl.fromTo("#cardA",{x:-70,opacity:0},{x:0,opacity:1,duration:.5},11.67);
+tl.to("#ghosts",{opacity:0,duration:.35,ease:"power2.in"},12.63);
+tl.fromTo("#finalPrice",{scale:.8,opacity:0},{scale:1,opacity:1,duration:.5,ease:"back.out(2.0)"},12.73);
+tl.fromTo("#cardB",{x:70,opacity:0},{x:0,opacity:1,duration:.5},13.73);
+tl.fromTo("#okb",{scale:0},{scale:1,duration:.45,ease:"back.out(2.2)"},15.11);
+
+/* S4 — closing card enters on the CTA and holds to the final frame */
+tl.fromTo("#ctacard",{y:90,opacity:0,scale:.96},{y:0,opacity:1,scale:1,duration:.8},15.93);
+tl.fromTo(".cta-in",{y:26,opacity:0},{y:0,opacity:1,duration:.5,stagger:.1},16.33);
+</script>
+</body>
+</html>
