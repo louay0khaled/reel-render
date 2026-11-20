@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Signs ep9 — الكمية محدودة (سلسلة لافتات المحلات ٩)</title>
+<style>
+@font-face{font-family:"Thmanyah Serif Display";src:url("assets/fonts/thmanyahserifdisplay-Light.otf") format("opentype");font-weight:300;}
+@font-face{font-family:"Thmanyah Serif Display";src:url("assets/fonts/thmanyahserifdisplay-Regular.otf") format("opentype");font-weight:400;}
+@font-face{font-family:"Thmanyah Serif Display";src:url("assets/fonts/thmanyahserifdisplay-Medium.otf") format("opentype");font-weight:500;}
+@font-face{font-family:"Thmanyah Serif Display";src:url("assets/fonts/thmanyahserifdisplay-Black.otf") format("opentype");font-weight:900;}
+*{letter-spacing:0;box-sizing:border-box;}
+html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#f7f1e3;font-family:"Thmanyah Serif Display",serif;}
+.stage{position:absolute;width:1080px;height:1920px;background:linear-gradient(180deg,#faf3e1 0%,#f3e7cd 100%);}
+.bglayer{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block;z-index:0;}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block;}
+
+/* brand chip — geometry identical to the chip baked into the hero layers
+   (hero frame: [846,52,1014,200], icon 142px at +13,+3); faded in during the
+   S2->S3 crossfade so the two never ghost and the chip never leaves a frame */
+.chip{position:absolute;top:52px;right:66px;width:168px;height:148px;background:#fffdf8;border-radius:36px;box-shadow:0 12px 30px rgba(74,44,16,0.18),0 3px 8px rgba(74,44,16,0.10);z-index:40;opacity:0;animation:chipIn 0.01s linear 4.62s both;}
+.chip img{position:absolute;left:13px;top:3px;width:142px;height:142px;display:block;}
+@keyframes chipIn{from{opacity:0}to{opacity:1}}
+
+/* ---------- scene windows — timed to the APPROVED composite word map
+   (gates-ep9-fixed.json + gates-ep9-fixed-greedy.json, 39 tokens / 39 words,
+   speech 0.00–16.78, master 16.800; composite = v2 body cut 8.888 + closing
+   s1-r2 + 0.15s pause + closing s2-r2; disputed word under the owner ear
+   rule: «لافتت» for لَافْتَة only):
+   hero group spans S1+S2, fades 4.52–4.78 (brand word «بمتجري» at 4.70) ·
+   S3 solution 4.78–8.68, stock rows on «خلص» (6.94) / «ضل» (7.44) /
+   total on «يطلب» (7.98) · S4 CTA fades in 8.42–8.68 («جربه» at 8.68),
+   held to 16.800; the comment prompt joins the card at 14.22
+   («واكتب» 14.26)
+   (percentages of 16.800s: 4.52=26.9% 4.78=28.5% 8.42=50.1% 8.68=51.7%)
+   The hero sign group is ONE persistent group spanning S1+S2 (the sign stays
+   on screen while its consequence is narrated) — this also keeps every layer
+   <img> unique in the document (no duplicate media discovery). */
+.scene{position:absolute;inset:0;opacity:0;z-index:10;animation-duration:16.800s;animation-timing-function:linear;animation-fill-mode:both;}
+.herogroup{position:absolute;inset:0;z-index:10;animation:winHero 16.800s linear both;}
+.s3{animation-name:winS3;}
+.s4{animation-name:winS4;}
+@keyframes winHero{0%{opacity:1;transform:translateY(0)}26.9%{opacity:1;transform:translateY(0)}28.5%{opacity:0;transform:translateY(-30px)}100%{opacity:0;transform:translateY(-30px)}}
+@keyframes winS3{0%{opacity:0;transform:translateY(34px)}26.9%{opacity:0;transform:translateY(34px)}28.5%{opacity:1;transform:translateY(0)}50.1%{opacity:1;transform:translateY(0)}51.7%{opacity:0;transform:translateY(-30px)}100%{opacity:0;transform:translateY(-30px)}}
+@keyframes winS4{0%{opacity:0}50.1%{opacity:0}51.7%{opacity:1}100%{opacity:1}}
+.cam{position:absolute;inset:0;transform-origin:540px 800px;}
+
+/* ---------- S3 solution : stock card ---------- */
+.s3-brandline{position:absolute;top:196px;left:0;width:1080px;text-align:center;font-weight:500;font-size:64px;color:#8a6a44;opacity:0;}
+.s3-head{position:absolute;top:292px;left:0;width:1080px;text-align:center;font-weight:900;font-size:84px;line-height:1.25;color:#382212;white-space:nowrap;opacity:0;}
+.ledger{position:absolute;left:150px;top:520px;width:780px;background:#fffdf8;border-radius:36px;box-shadow:0 30px 70px rgba(74,44,10,0.24),0 6px 16px rgba(74,44,10,0.10);padding:36px 44px 30px;opacity:0;}
+.led-label{font-weight:500;font-size:44px;color:#8a6a44;}
+.led-name{margin-top:4px;font-weight:900;font-size:66px;line-height:1.2;color:#382212;}
+.lrow{display:flex;align-items:center;justify-content:space-between;border-top:2px solid #eadfc6;margin-top:22px;padding-top:22px;opacity:0;}
+.lr-label{font-weight:500;font-size:54px;color:#6b4423;min-width:170px;}
+.lrow.total .lr-label{font-weight:900;color:#382212;}
+.lr-amt{font-weight:900;font-size:54px;color:#382212;white-space:nowrap;}
+.lr-amt.orange{color:#b85a1a;}
+.chk{width:54px;height:54px;transform:scale(0);filter:drop-shadow(0 6px 12px rgba(120,50,10,0.30));flex:none;}
+.chksp{width:54px;flex:none;}
+
+/* ---------- S4 closing card (reel-12 grammar, million/excel pattern) ---------- */
+.cta-card{position:absolute;left:70px;top:520px;width:940px;height:770px;background:linear-gradient(180deg,#251605,#1d1003);border-radius:26px;box-shadow:0 34px 90px rgba(74,44,10,0.35),0 10px 26px rgba(74,44,10,0.20);display:flex;flex-direction:column;align-items:center;padding-top:38px;opacity:0;}
+.cta-dash{width:110px;height:6px;border-radius:3px;background:#cf8438;}
+.cta-chip{margin-top:16px;width:118px;height:118px;background:#fdfbf6;border-radius:28px;display:flex;align-items:center;justify-content:center;}
+.cta-chip img{width:76px;height:76px;display:block;}
+.cta-brand{margin-top:22px;font-weight:900;font-size:84px;line-height:1.2;color:#f3e9d2;}
+.cta-try{font-weight:900;font-size:90px;line-height:1.25;color:#f3e9d2;}
+.cta-url{margin-top:12px;font-weight:500;font-size:57px;line-height:1.3;color:#dcc48f;}
+.cta-pill{margin-top:28px;background:#a34d21;border-radius:999px;padding:24px 52px;font-weight:900;font-size:62px;line-height:1.15;color:#fdf3df;}
+.cta-comment{margin-top:26px;font-weight:500;font-size:52px;line-height:1.3;color:#dcc48f;opacity:0;}
+.cta-in{opacity:0;}
+</style>
+</head>
+<body>
+<div class="stage" data-composition-id="signs9" data-duration="16.800" data-fps="60" data-width="1080" data-height="1920">
+  <img class="bglayer" src="assets/l-bg.png" alt="">
+  <img class="bglayer" src="assets/l-band.png" alt="">
+  <audio id="signs9-audio" src="signs9-master.wav" data-start="0" data-duration="16.800" data-track-index="0" data-volume="1"></audio>
+
+  <!-- S1 · HOOK — sign in motion from frame 1: board rises, its words land
+       one by one on the spoken hook (الكمية 0.00 · محدودة 0.64); S2 · PAIN —
+       the same hero group holds until 4.52 while the subline tells the cost
+       (a customer asked for a piece, the piece was finished, he knew only
+       after the customer left) -->
+  <div class="herogroup">
+    <div class="cam" id="cam1">
+      <img class="layer" src="assets/l-chip.png" alt="">
+      <img class="layer" id="ly-kick" src="assets/l-kicker.png" alt="">
+      <img class="layer" id="ly-head1" src="assets/l-head1.png" alt="">
+      <img class="layer" id="ly-head2" src="assets/l-head2.png" alt="">
+      <img class="layer" id="ly-board" src="assets/l-board.png" alt="">
+      <img class="layer" id="ly-bw1" src="assets/l-bw1.png" alt="">
+      <img class="layer" id="ly-bw2" src="assets/l-bw2.png" alt="">
+      <img class="layer" id="ly-border" src="assets/l-border.png" alt="">
+      <img class="layer" id="ly-sub" src="assets/l-subline.png" alt="">
+    </div>
+  </div>
+
+  <!-- S3 · SOLUTION 4.78–8.68 — with Matjari you know what finished and
+       what is left BEFORE the customer asks: brand line on «بمتجري» (4.70),
+       headline on «بتعرف» (6.20), stock card rises on «خلص» (6.94); rows
+       land on the finished beat (6.94) and the left beat («ضل» 7.44),
+       total «البيعة ما بتضيع» seals it on «يطلب» (7.98) -->
+  <div class="scene s3">
+    <div class="s3-brandline" id="s3brand">بِمَتْجَرِي بِي أُو إِس</div>
+    <div class="s3-head" id="s3head">بِتْعَرِف شُو خِلِص وَشُو ضَلّ</div>
+    <div class="ledger" id="ledger">
+      <div class="led-label">الْمَخْزُون</div>
+      <div class="led-name">قَبْل مَا يِطْلُب الزْبُون</div>
+      <div class="lrow" id="row1">
+        <span class="lr-label">خِلِص</span>
+        <span class="lr-amt">قِطْعَة</span>
+        <svg class="chk" id="chk1" viewBox="0 0 76 76"><circle cx="38" cy="38" r="36" fill="#b85a1a"/><path d="M24 39 L34 49 L53 28" stroke="#fff7ea" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </div>
+      <div class="lrow" id="row2">
+        <span class="lr-label">ضَلّ</span>
+        <span class="lr-amt">مَعْرُوف</span>
+        <svg class="chk" id="chk2" viewBox="0 0 76 76"><circle cx="38" cy="38" r="36" fill="#b85a1a"/><path d="M24 39 L34 49 L53 28" stroke="#fff7ea" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </div>
+      <div class="lrow total" id="row3">
+        <span class="lr-label">الْبَيْعَة</span>
+        <span class="lr-amt orange">مَا بِتْضِيع</span>
+        <span class="chksp"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- S4 · CTA 8.68–16.800 — closing card rides the payoff, held to the final
+       frame; the spoken comment prompt joins the card at «واكتب بالتعليقات» -->
+  <div class="scene s4">
+    <div class="cta-card" id="ctacard">
+      <div class="cta-dash cta-in"></div>
+      <div class="cta-chip cta-in"><img src="assets/icon-cta.png" alt=""></div>
+      <div class="cta-brand cta-in">متجري POS</div>
+      <div class="cta-try cta-in">جرّبه مجانًا 3 أيام</div>
+      <div class="cta-url cta-in" dir="ltr">louay0khaled.github.io/storepos</div>
+      <div class="cta-pill cta-in">واتساب <span dir="ltr">0992705838</span></div>
+      <div class="cta-comment" id="ctacomment">وَاكْتُب بِالتَّعْلِيقَات: شُو لَافْتَة مَحَلَّك؟</div>
+    </div>
+  </div>
+
+  <div class="chip"><img src="assets/storepos-icon.png" alt=""></div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script>
+const tl = gsap.timeline({defaults:{ease:"power3.out"}});
+/* HyperFrames discovers GSAP timelines ONLY via window.__timelines —
+   registering is NOT optional (lint: gsap_timeline_not_registered;
+   an unregistered timeline renders EMPTY scenes in capture). */
+window.__timelines = window.__timelines || {};
+window.__timelines["signs9"] = tl;
+
+/* S1 — hook: kicker + headline segment 1, sign board rises and its words
+   choreograph in one by one (الكمية 0.00 · محدودة 0.64); the panel border
+   rides the same rise as the board (it is drawn OVER the final-ة tail in
+   the approved hero); slow push-in. Everything settled well before the
+   2.30s cover frame. */
+tl.fromTo("#ly-kick",{y:26,opacity:0,filter:"blur(6px)"},{y:0,opacity:1,filter:"blur(0px)",duration:.5},0.05);
+tl.fromTo("#ly-head1",{y:36,opacity:0,scale:.94,filter:"blur(8px)"},{y:0,opacity:1,scale:1,filter:"blur(0px)",duration:.65},0.12);
+tl.fromTo("#ly-board",{y:80,opacity:0,scale:.96},{y:0,opacity:1,scale:1,duration:.8},0.30);
+tl.fromTo("#ly-border",{y:80,opacity:0,scale:.96},{y:0,opacity:1,scale:1,duration:.8},0.30);
+tl.fromTo("#ly-bw1",{y:24,opacity:0,scale:.92,filter:"blur(6px)"},{y:0,opacity:1,scale:1,filter:"blur(0px)",duration:.45},0.42);
+tl.fromTo("#ly-head2",{y:36,opacity:0,scale:.94,filter:"blur(8px)"},{y:0,opacity:1,scale:1,filter:"blur(0px)",duration:.6},0.68);
+tl.fromTo("#ly-bw2",{y:24,opacity:0,scale:.92,filter:"blur(6px)"},{y:0,opacity:1,scale:1,filter:"blur(0px)",duration:.45},0.72);
+tl.to("#cam1",{scale:1.03,duration:2.9,ease:"none"},0);
+
+/* S2 — pain: subline in at «زبون» (1.24) and holds with the hero group */
+tl.fromTo("#ly-sub",{y:30,opacity:0,filter:"blur(5px)"},{y:0,opacity:1,filter:"blur(0px)",duration:.5},1.18);
+
+/* S3 — solution: brand line on «بمتجري» (4.70), headline on «بتعرف»
+   (6.20), stock card rises on «خلص» (6.94); rows land on the finished
+   beat (6.94) and the left beat (7.44), total seals it on «يطلب»
+   (7.98); checks pop as each row is sealed */
+tl.fromTo("#s3brand",{y:24,opacity:0},{y:0,opacity:1,duration:.45},4.64);
+tl.fromTo("#s3head",{y:34,opacity:0,filter:"blur(6px)"},{y:0,opacity:1,filter:"blur(0px)",duration:.55},6.14);
+tl.fromTo("#ledger",{y:110,opacity:0},{y:0,opacity:1,duration:.6},6.88);
+tl.fromTo("#row1",{y:24,opacity:0},{y:0,opacity:1,duration:.45},7.00);
+tl.fromTo("#row2",{y:24,opacity:0},{y:0,opacity:1,duration:.45},7.50);
+tl.fromTo("#row3",{y:24,opacity:0},{y:0,opacity:1,duration:.45},7.92);
+tl.fromTo("#chk1",{scale:0},{scale:1,duration:.45,ease:"back.out(2.2)"},7.25);
+tl.fromTo("#chk2",{scale:0},{scale:1,duration:.45,ease:"back.out(2.2)"},7.79);
+
+/* S4 — closing card enters on the CTA («جربه» 8.68) and holds to the final
+   frame; the comment prompt fades in on «واكتب بالتعليقات» (14.26) */
+tl.fromTo("#ctacard",{y:90,opacity:0,scale:.96},{y:0,opacity:1,scale:1,duration:.8},8.71);
+tl.fromTo(".cta-in",{y:26,opacity:0},{y:0,opacity:1,duration:.5,stagger:.1},9.11);
+tl.fromTo("#ctacomment",{y:20,opacity:0},{y:0,opacity:1,duration:.5},14.22);
+</script>
+</body>
+</html>
