@@ -1,0 +1,127 @@
+name: Render signs ep9 reel (self-contained)
+
+# Manual: Actions -> "Render signs ep9 reel (self-contained)" -> Run workflow.
+# Also runs automatically on every push to main (code changes), exactly like
+# render.yml. Flow: install -> HyperFrames 60fps render of reelsigns9 ->
+# mux signs9-master.wav -> cover at settled hero (2.30s) -> gates (ffprobe +
+# loudness) -> delivery via Release "render-output" (primary) + artifact.
+# NOTE for whoever wires this up: move this file to .github/workflows/ in the
+# repo (the connector cannot push workflow files; use the web UI).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: signs9-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # ffmpeg (mux + cover + probes) and the shared-library set headless
+      # Chrome needs on a bare ubuntu runner.
+      - name: Install ffmpeg + Chrome runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg \
+            libnspr4 libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 \
+            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 \
+            libatspi2.0-0t64
+
+      - name: Install HyperFrames CLI
+        run: npm install -g hyperframes@0.9.26
+
+      # Puppeteer's full Chrome needs extra system libraries; the lightweight
+      # headless-shell build is what HyperFrames supports via env override.
+      - name: Install chrome-headless-shell
+        run: |
+          npx -y @puppeteer/browsers install chrome-headless-shell@stable --path "$GITHUB_WORKSPACE/.chrome"
+          find "$GITHUB_WORKSPACE/.chrome" -name chrome-headless-shell -type f
+          SRC=$(dirname "$(find "$GITHUB_WORKSPACE/.chrome" -name chrome-headless-shell -type f | head -1)")
+          mkdir -p "$GITHUB_WORKSPACE/.chrome/chrome-headless-shell/linux64"
+          cp -r "$SRC" "$GITHUB_WORKSPACE/.chrome/chrome-headless-shell/linux64/chrome-headless-shell-linux64"
+
+      # ---- HyperFrames comp ----
+      - name: Render composition at 60fps
+        env:
+          HYPERFRAMES_BROWSER_PATH: ${{ github.workspace }}/.chrome/chrome-headless-shell/linux64/chrome-headless-shell-linux64/chrome-headless-shell
+        run: hyperframes render -c ./reelsigns9/index.html -o ./reelsigns9/visual.mp4 -f 60 -w 3
+
+      - name: Mux audio (master WAV -> AAC 192k, video copied)
+        run: |
+          ffmpeg -y -v error -i reelsigns9/visual.mp4 -i reelsigns9/signs9-master.wav \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 \
+            reelsigns9/reel-signs-ep9-final.mp4
+
+      - name: Extract cover (settled hero frame = approved design, ~2.30s)
+        run: |
+          ffmpeg -y -v error -ss 2.30 -i reelsigns9/reel-signs-ep9-final.mp4 \
+            -frames:v 1 -q:v 3 reelsigns9/reel-signs-ep9-cover.jpg
+
+      - name: Gates (probe + loudness, reported to job summary)
+        run: |
+          P=reelsigns9/reel-signs-ep9-final.mp4
+          ffprobe -v error -show_entries stream=codec_type,width,height,avg_frame_rate \
+            -show_entries format=duration,size -of default=noprint_wrappers=1 "$P" | tee probe.txt
+          grep -q "width=1080" probe.txt
+          grep -q "height=1920" probe.txt
+          grep -Eq "avg_frame_rate=(60/1|60000/1001)" probe.txt
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$P")
+          python3 -c "import sys; d=float('$DUR'); sys.exit(0 if 16.45 <= d <= 17.15 else 1)" \
+            || { echo "::error::duration $DUR outside 16.45-17.15s (master is 16.800s)"; exit 1; }
+          ffmpeg -i "$P" -map 0:a -af loudnorm=print_format=json -f null - 2> loud.txt || true
+          {
+            echo "## Signs ep9 reel — gates"
+            echo '```'
+            cat probe.txt
+            grep -A13 "Parsed_loudnorm" loud.txt || true
+            echo '```'
+            sha256sum "$P" reelsigns9/reel-signs-ep9-cover.jpg
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Primary delivery channel: a Release (repo file downloads of release
+      # assets). Assets are REPLACED on every run (--clobber) — always check
+      # the asset timestamp/sha256 in the job summary before trusting one.
+      - name: Deliver via Release (primary channel)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3; do
+            if gh release upload render-output \
+                 reelsigns9/reel-signs-ep9-final.mp4 reelsigns9/reel-signs-ep9-cover.jpg \
+                 --clobber --repo "$GITHUB_REPOSITORY"; then
+              echo "release upload OK (attempt $i)"
+              break
+            fi
+            echo "release upload attempt $i failed; retrying in 20s"
+            sleep 20
+            [ "$i" = 3 ] && exit 1
+          done
+
+      # Secondary channel (best-effort redundancy; failure here must not fail
+      # a good render — the Release above is the delivery of record).
+      - name: Upload artifact (secondary)
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: signs9-render-output
+          path: |
+            reelsigns9/reel-signs-ep9-final.mp4
+            reelsigns9/reel-signs-ep9-cover.jpg
+            reelsigns9/visual.mp4
+          retention-days: 14
+          compression-level: 0
